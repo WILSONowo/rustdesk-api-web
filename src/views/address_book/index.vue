@@ -1,0 +1,266 @@
+<template>
+  <div>
+    <el-card class="list-query" shadow="hover">
+      <el-form inline label-width="120px" @submit.prevent="handlerQuery">
+        <el-form-item :label="T('Owner')">
+          <el-select v-model="listQuery.user_id" clearable @change="changeQueryUser">
+            <el-option
+                v-for="item in allUsers"
+                :key="item.id"
+                :label="item.username"
+                :value="item.id"
+            ></el-option>
+          </el-select>
+        </el-form-item>
+        <el-form-item :label="T('AddressBookName')">
+          <el-select v-model="listQuery.collection_id" clearable>
+            <el-option :value="0" :label="T('MyAddressBook')"></el-option>
+            <el-option v-for="c in collectionListRes.list" :key="c.id" :label="c.name" :value="c.id"></el-option>
+          </el-select>
+        </el-form-item>
+        <el-form-item :label="T('Id')">
+          <el-input v-model="listQuery.id" clearable></el-input>
+        </el-form-item>
+        <el-form-item :label="T('Username')">
+          <el-input v-model="listQuery.username" clearable></el-input>
+        </el-form-item>
+        <el-form-item :label="T('Hostname')">
+          <el-input v-model="listQuery.hostname" clearable></el-input>
+        </el-form-item>
+        <el-form-item class="query-submit">
+          <el-button type="primary" native-type="submit" :icon="Search">{{ T('Filter') }}</el-button>
+        </el-form-item>
+      </el-form>
+    </el-card>
+    <el-card class="list-body" shadow="hover">
+      <list-toolbar>
+        <el-button type="primary" :icon="Plus" @click="toAdd">{{ T('Add') }}</el-button>
+      </list-toolbar>
+      <!--      <el-tag type="danger" style="margin-bottom: 10px">不建议在此操作地址簿，可能会造成数据不同步</el-tag>-->
+      <el-table :data="listRes.list" v-loading="listRes.loading" border>
+        <el-table-column :resizable="false" prop="id" label="ID" width="200">
+          <template #default="{row}">
+            <div class="peer-id-cell">
+              <PlatformIcons :name="platformList.find(p=>p.label===row.platform)?.icon" class="peer-platform" color="var(--basicBlack)"/>
+              <span class="device-id">{{ row.id }}</span>
+              <copy-button :text="row.id" />
+            </div>
+          </template>
+        </el-table-column>
+        <el-table-column :resizable="false" :label="T('Owner')" width="200">
+          <template #default="{row}">
+            <span v-if="row.user_id"> <el-tag>{{ allUsers?.find(u => u.id === row.user_id)?.username }}</el-tag> </span>
+          </template>
+        </el-table-column>
+        <el-table-column :resizable="false" prop="collection_id" :label="T('AddressBookName')" width="150">
+          <template #default="{row}">
+            <span v-if="row.collection_id === 0">{{ T('MyAddressBook') }}</span>
+            <span v-else>{{ row.collection?.name }}</span>
+          </template>
+        </el-table-column>
+        <el-table-column :resizable="false" prop="username" :label="T('Username')" min-width="150" show-overflow-tooltip/>
+        <el-table-column :resizable="false" prop="hostname" :label="T('Hostname')" min-width="150" show-overflow-tooltip/>
+        <el-table-column min-width="150" :resizable="false" prop="tags" :label="T('Tags')" show-overflow-tooltip/>
+        <!--        <el-table-column prop="created_at" label="创建时间"/>-->
+        <!--        <el-table-column prop="updated_at" label="更新时间"/>-->
+        <el-table-column :resizable="false" prop="alias" :label="T('Alias')" min-width="150" show-overflow-tooltip/>
+        <el-table-column :resizable="false" prop="peer.version" :label="T('Version')" width="100" show-overflow-tooltip/>
+        <el-table-column :resizable="false" prop="hash" :label="T('Hash')" width="150" show-overflow-tooltip/>
+        <el-table-column :resizable="false" :label="T('Actions')" align="center" class-name="table-actions" width="170" fixed="right">
+          <template #default="{row}">
+            <el-button size="small" @click="connectByClient(row.id)">{{ T('Link') }}</el-button>
+            <el-dropdown trigger="click">
+              <el-button link type="primary">{{ T('More') }}<el-icon class="el-icon--right"><arrow-down/></el-icon></el-button>
+              <template #dropdown>
+                <el-dropdown-menu>
+                  <el-dropdown-item v-if="appStore.setting.appConfig.web_client" @click="toWebClientLink(row)">Web Client</el-dropdown-item>
+                  <el-dropdown-item @click="toEdit(row)">{{ T('Edit') }}</el-dropdown-item>
+                  <el-dropdown-item @click="del(row)" divided class="is-danger">{{ T('Delete') }}</el-dropdown-item>
+                </el-dropdown-menu>
+              </template>
+            </el-dropdown>
+          </template>
+        </el-table-column>
+      </el-table>
+      <el-pagination class="list-pagination" background
+                     layout="total, sizes, prev, pager, next, jumper"
+                     :page-sizes="[10,20,50,100]"
+                     v-model:page-size="listQuery.page_size"
+                     v-model:current-page="listQuery.page"
+                     :total="listRes.total">
+      </el-pagination>
+    </el-card>
+    <el-dialog v-model="formVisible" width="800" :title="!formData.row_id?T('Create') :T('Update') ">
+      <el-form class="dialog-form" ref="form" :model="formData" label-width="120px">
+        <el-form-item :label="T('Owner')" prop="user_id" required>
+          <el-select v-model="formData.user_id" @change="changeUserForUpdate">
+            <el-option
+                v-for="item in allUsers"
+                :key="item.id"
+                :label="item.username"
+                :value="item.id"
+            ></el-option>
+          </el-select>
+        </el-form-item>
+        <el-form-item :label="T('AddressBookName')">
+          <el-select v-model="formData.collection_id" clearable @change="changeCollectionForUpdate">
+            <el-option :value="0" :label="T('MyAddressBook')"></el-option>
+            <el-option v-for="c in collectionListResForUpdate.list" :key="c.id" :label="c.name" :value="c.id"></el-option>
+          </el-select>
+        </el-form-item>
+        <el-form-item label="ID" prop="id" required>
+          <el-input v-model="formData.id"></el-input>
+        </el-form-item>
+        <el-form-item :label="T('Username')" prop="username">
+          <el-input v-model="formData.username"></el-input>
+        </el-form-item>
+        <el-form-item :label="T('Alias')" prop="alias">
+          <el-input v-model="formData.alias"></el-input>
+        </el-form-item>
+        <el-form-item :label="T('Hash')" prop="hash">
+          <el-input v-model="formData.hash"></el-input>
+        </el-form-item>
+        <el-form-item :label="T('Hostname')" prop="hostname">
+          <el-input v-model="formData.hostname"></el-input>
+        </el-form-item>
+        <!--        <el-form-item :label="T('LoginName')" prop="loginName">
+                  <el-input v-model="formData.loginName"></el-input>
+                </el-form-item>
+                <el-form-item :label="T('Password')" prop="password">
+                  <el-input v-model="formData.password"></el-input>
+                </el-form-item>-->
+        <el-form-item :label="T('Platform')" prop="platform">
+          <el-select v-model="formData.platform">
+            <el-option
+                v-for="item in platformList"
+                :key="item.value"
+                :label="item.label"
+                :value="item.value"
+            ></el-option>
+          </el-select>
+        </el-form-item>
+
+        <el-form-item :label="T('Tags')" prop="tags">
+          <el-select v-model="formData.tags" multiple>
+            <el-option
+                v-for="item in tagListRes.list"
+                :key="item.name"
+                :label="item.name"
+                :value="item.name"
+            ></el-option>
+          </el-select>
+        </el-form-item>
+        <!-- <el-form-item label="强制中继" prop="forceAlwaysRelay" required>
+                <el-switch v-model="formData.forceAlwaysRelay"></el-switch>
+              </el-form-item>
+         <el-form-item label="在线" prop="online">
+                <el-switch v-model="formData.online"></el-switch>
+              </el-form-item>
+              <el-form-item label="rdp端口" prop="rdpPort">
+                <el-input v-model="formData.rdpPort"></el-input>
+              </el-form-item>
+              <el-form-item label="rdp用户名" prop="rdpUsername">
+                <el-input v-model="formData.rdpUsername"></el-input>
+              </el-form-item>
+              <el-form-item label="同一服务器" prop="sameServer">
+                <el-switch v-model="formData.sameServer"></el-switch>
+              </el-form-item>-->
+
+        <el-form-item>
+          <el-button @click="formVisible = false">{{ T('Cancel') }}</el-button>
+          <el-button @click="submit" type="primary">{{ T('Submit') }}</el-button>
+        </el-form-item>
+      </el-form>
+    </el-dialog>
+    <!--    <el-dialog v-model="shareToWebClientVisible" width="900" :close-on-click-modal="false">
+          <shareByWebClient :id="shareToWebClientForm.id"
+                            :hash="shareToWebClientForm.hash"
+                            @cancel="shareToWebClientVisible=false"
+                            @success=""/>
+        </el-dialog>-->
+  </div>
+</template>
+
+<script setup>
+  import CopyButton from '@/components/copyButton.vue'
+  import { ArrowDown } from '@element-plus/icons-vue'
+  import ListToolbar from '@/components/listToolbar.vue'
+  import { Plus, Search } from '@element-plus/icons-vue'
+  import { onActivated, onMounted, watch } from 'vue'
+  import { useRepositories } from '@/views/address_book/index'
+  import { toWebClientLink } from '@/utils/webclient'
+  import { T } from '@/utils/i18n'
+  import { useRoute } from 'vue-router'
+  import { connectByClient } from '@/utils/peer'
+  import { useAppStore } from '@/store/app'
+  import PlatformIcons from '@/components/icons/platform.vue'
+  import { loadAllUsers } from '@/global'
+
+  const appStore = useAppStore()
+  const route = useRoute()
+  const { allUsers, getAllUsers } = loadAllUsers()
+
+  const {
+    listRes,
+    listQuery,
+    getList,
+    handlerQuery,
+    collectionListRes,
+
+    del,
+    formVisible,
+    platformList,
+    formData,
+    toEdit,
+    toAdd,
+    submit,
+    changeUserForUpdate,
+    changeCollectionForUpdate,
+    collectionListResForUpdate,
+    tagListRes,
+
+    changeQueryUser,
+  } = useRepositories('admin')
+
+  if (route.query?.user_id) {
+    listQuery.user_id = parseInt(route.query.user_id)
+  }
+  onMounted(getAllUsers)
+  onMounted(getList)
+  onActivated(getList)
+
+  watch(() => listQuery.page, getList)
+
+  watch(() => listQuery.page_size, handlerQuery)
+
+
+</script>
+
+<style scoped lang="scss">
+.list-query .el-select {
+  --el-select-width: 160px;
+}
+
+.colors {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  .colorbox {
+    width: 50px;
+    height: 30px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      display: block;
+      border-radius: 50%;
+    }
+  }
+
+}
+
+</style>

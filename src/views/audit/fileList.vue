@@ -1,0 +1,148 @@
+<template>
+  <div>
+    <el-card class="list-query" shadow="hover">
+      <el-form inline label-width="80px" @submit.prevent="handlerQuery">
+        <el-form-item :label="T('Peer')">
+          <el-input v-model="listQuery.peer_id" clearable></el-input>
+        </el-form-item>
+        <el-form-item :label="T('FromPeer')">
+          <el-input v-model="listQuery.from_peer" clearable></el-input>
+        </el-form-item>
+        <el-form-item class="query-submit">
+          <el-button type="primary" native-type="submit" :icon="Search">{{ T('Filter') }}</el-button>
+        </el-form-item>
+      </el-form>
+    </el-card>
+    <el-card class="list-body" shadow="hover">
+      <list-toolbar :selected="multipleSelection.length">
+        <el-button :icon="Download" @click="toExport">{{ T('Export') }}</el-button>
+        <template #selection>
+          <el-button type="danger" plain @click="toBatchDelete">{{ T('BatchDelete') }}</el-button>
+        </template>
+      </list-toolbar>
+      <el-table :data="listRes.list" v-loading="listRes.loading" border max-height="750" @selection-change="handleSelectionChange">
+        <el-table-column :resizable="false" type="selection" align="center" width="50"/>
+        <el-table-column :resizable="false" prop="id" label="ID" width="100" show-overflow-tooltip/>
+        <el-table-column :resizable="false" :label="T('Peer')" prop="peer_id" min-width="150" show-overflow-tooltip/>
+        <el-table-column :resizable="false" :label="T('FromPeer')" prop="from_peer" width="120" show-overflow-tooltip/>
+        <el-table-column :resizable="false" :label="T('FromName')" prop="from_name" width="120" show-overflow-tooltip/>
+        <el-table-column :resizable="false" :label="T('Ip')" prop="ip" min-width="170" show-overflow-tooltip/>
+        <el-table-column :resizable="false" prop="type" :label="T('Type')" width="200">
+          <template #default="{row}">
+            <el-tag v-if="row.type === 1" type="warning"> {{ T('ToRemote') }}:
+              <el-icon>
+                <Right/>
+              </el-icon>
+              {{ row.peer_id }}
+            </el-tag>
+            <el-tag v-else>{{ T('ToLocal') }}:
+              <el-icon>
+                <Right/>
+              </el-icon>
+              {{ row.from_peer }}
+            </el-tag>
+          </template>
+        </el-table-column>
+        <el-table-column :resizable="false" prop="num" :label="T('Num')" width="100" show-overflow-tooltip/>
+        <el-table-column :resizable="false" :label="T('FileInfo')" width="300">
+          <template #default="{row}">
+            <template v-if="!row.is_file">
+              <el-table size="small" :data="row.info?.files?.filter((v,k) => k<showDirFileNum)" fit>
+                <el-table-column :resizable="false" prop="0" :label="T('FileName')" width="150" show-overflow-tooltip></el-table-column>
+                <el-table-column min-width="150" :resizable="false" prop="1" :label="T('Size')">
+                  <template #default="{row:_row}">
+                    {{ sizeFormat(_row[1]) }}
+                  </template>
+                </el-table-column>
+              </el-table>
+              <el-button size="small" v-if="row.info.files.length>showDirFileNum" style="width: 100%;margin-top: 5px" type="primary" @click="showAllFile(row.info.files)">
+                {{ T('More') }}({{ row.info.files.length - showDirFileNum }})
+              </el-button>
+            </template>
+            <div v-else>
+              {{ sizeFormat(row.info.files[0][1]) }}
+            </div>
+
+          </template>
+        </el-table-column>
+        <el-table-column :resizable="false" prop="path" :label="T('Path')" min-width="200" show-overflow-tooltip/>
+        <el-table-column :resizable="false" prop="uuid" label="uuid" min-width="200" show-overflow-tooltip/>
+        <el-table-column :resizable="false" prop="created_at" :label="T('CreatedAt')" min-width="180" show-overflow-tooltip/>
+        <el-table-column :resizable="false" :label="T('Actions')" align="center" width="90" fixed="right" class-name="table-actions">
+          <template #default="{row}">
+            <el-button link type="danger" @click="del(row)">{{ T('Delete') }}</el-button>
+          </template>
+        </el-table-column>
+      </el-table>
+      <el-pagination class="list-pagination" background
+                     layout="total, sizes, prev, pager, next, jumper"
+                     :page-sizes="[10,20,50,100]"
+                     v-model:page-size="listQuery.page_size"
+                     v-model:current-page="listQuery.page"
+                     :total="listRes.total">
+      </el-pagination>
+    </el-card>
+    <el-dialog v-model="allFilesVisible" :title="T('File')">
+      <el-table :data="showFiles" max-height="800px">
+        <el-table-column :resizable="false" type="index" :label="T('IndexNum')" width="120"></el-table-column>
+        <el-table-column min-width="150" :resizable="false" prop="0" :label="T('FileName')"></el-table-column>
+        <el-table-column min-width="150" :resizable="false" prop="1" :label="T('Size')">
+          <template #default="{row:_row}">
+            {{ sizeFormat(_row[1]) }}
+          </template>
+        </el-table-column>
+      </el-table>
+      <el-button @click="allFilesVisible=false" style="margin-top: 20px;width: 100%" type="primary">{{ T('Close') }}</el-button>
+    </el-dialog>
+  </div>
+</template>
+
+<script setup>
+  import ListToolbar from '@/components/listToolbar.vue'
+  import { Download, Search } from '@element-plus/icons-vue'
+  import { onActivated, onMounted, ref, watch } from 'vue'
+  import { useFileRepositories } from '@/views/audit/reponsitories'
+  import { T } from '@/utils/i18n'
+  import { sizeFormat } from '@/utils/file'
+  import { Right } from '@element-plus/icons'
+
+  const showDirFileNum = 3
+  const {
+    listRes,
+    listQuery,
+    getList,
+    handlerQuery,
+    del,
+    batchdel,
+    toExport,
+  } = useFileRepositories()
+
+  onMounted(getList)
+  onActivated(getList)
+
+  watch(() => listQuery.page, getList)
+
+  watch(() => listQuery.page_size, handlerQuery)
+
+  const allFilesVisible = ref(false)
+  const showFiles = ref([])
+  const showAllFile = (files) => {
+    showFiles.value = files
+    allFilesVisible.value = true
+  }
+
+  const multipleSelection = ref([])
+  const handleSelectionChange = (val) => {
+    multipleSelection.value = val
+  }
+  const toBatchDelete = () => {
+    if (multipleSelection.value.length === 0) {
+      return
+    }
+    batchdel(multipleSelection.value)
+  }
+</script>
+
+<style scoped lang="scss">
+
+</style>

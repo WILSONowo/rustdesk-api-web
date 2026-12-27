@@ -1,0 +1,174 @@
+<template>
+  <el-drawer v-model="visible" :title="t('details')" size="min(910px, 100%)" destroy-on-close
+             append-to-body @closed="clear">
+    <div class="detail">
+      <code>{{ trace }}</code>
+      <el-alert v-if="failed" :title="t('detailMissing')" type="warning" :closable="false">
+        <el-button text @click="load">{{ t('retry') }}</el-button>
+      </el-alert>
+      <el-skeleton v-else-if="!pair" :rows="9" animated />
+      <template v-else>
+        <p class="hint">{{ t('clockHelp') }}</p>
+        <div class="sides">
+          <section v-for="role in ['viewer','host']" :key="role">
+            <header>
+              <h2>{{ t(role) }}</h2>
+              <span v-if="pair[role]" :class="{warn: pair[role].report.issue}">{{ stateLabel(pair[role].report) }}</span>
+            </header>
+            <p v-if="!pair[role]" class="muted">{{ t('missing') }}</p>
+            <template v-for="r in pair[role] ? [pair[role].report] : []" :key="r.role">
+              <p class="system">{{ osNames[r.os] }} · {{ r.arch }} · {{ r.version }}</p>
+              <dl>
+                <dt>{{ t('firstSeen') }}</dt><dd>{{ clock(pair[role].first) }}</dd>
+                <dt>{{ t('window') }}</dt><dd>{{ clock(pair[role].updated) }}</dd>
+                <dt>{{ t('duration') }}</dt><dd>{{ seconds(r.duration_ms) }}</dd>
+                <dt>{{ t('axis_nat') }}</dt><dd>{{ groupLabel('nat', r.nat) }}</dd>
+                <dt>{{ t('axis_route') }}</dt><dd>{{ pathLabel(r.route) }}</dd>
+                <dt>{{ t('splitState') }}</dt><dd>{{ splitState(r) }}</dd>
+                <dt>{{ t('switch') }} / {{ t('fallbackCount') }}</dt><dd>{{ num(r.switches) }} / {{ num(r.fallbacks) }}</dd>
+              </dl>
+              <div class="subhead"><h3>{{ t('timeline') }}</h3><span>{{ t('elapsed') }}</span><span>{{ t('delta') }}</span></div>
+              <ol>
+                <li v-for="(step, index) in lines[role]" :key="step.key" :class="{milestone: milestones.has(step.key)}">
+                  <span>{{ t('stage_' + step.key) }}</span><strong>{{ ms(step.at) }}</strong>
+                  <small>{{ index ? '+' + ms(step.at - lines[role][index - 1].at) : empty }}</small>
+                </li>
+              </ol>
+              <dl v-if="role === 'viewer'" class="highlights">
+                <dt>{{ t('waiting') }}</dt><dd>{{ ms(duration(r.stages.login, r.stages.challenge)) }}</dd>
+                <dt>{{ t('afterLogin') }}</dt><dd>{{ ms(duration(r.stages.painted, r.stages.login)) }}</dd>
+              </dl>
+              <h3>{{ t('route') }}</h3>
+              <p v-if="!r.changes.length" class="muted">{{ t('noData') }}</p>
+              <ul v-else>
+                <li v-for="(step,i) in r.changes" :key="i">
+                  <span>{{ t('cause_' + step.cause) }}</span><b>{{ pathLabel(step.path) }}</b><small>{{ ms(step.ms) }}</small>
+                </li>
+                <li v-if="r.changes.length <= r.switches"><span>…</span><b>{{ pathLabel(r.route) }}</b><small>{{ t('last') }}</small></li>
+              </ul>
+              <dl v-if="role === 'viewer'">
+                <dt>{{ t('attempted') }}</dt><dd>{{ paths(r.attempted) }}</dd>
+                <dt>{{ t('signalCount') }}</dt><dd>{{ num(r.offers) }} / {{ num(r.responses) }}</dd>
+                <dt>{{ t('probeCount') }}</dt><dd>{{ num(r.probes) }} / {{ num(r.replies) }}</dd>
+              </dl>
+              <h3>{{ t('performance') }}</h3>
+              <dl>
+                <dt>{{ t('axis_codec') }}</dt><dd>{{ groupLabel('codec', r.codec) }}</dd>
+                <template v-if="role === 'host'">
+                  <dt>{{ t('axis_capture') }}</dt><dd>{{ groupLabel('capture', r.capture) }}</dd>
+                  <dt>{{ t('axis_encoder') }}</dt><dd>{{ groupLabel('encoder', r.encoder) }}</dd>
+                  <dt>{{ t('axis_acceleration') }}</dt><dd>{{ groupLabel('acceleration', r.acceleration) }}</dd>
+                  <dt>{{ t('encodeAvg') }}</dt><dd>{{ ms(duration(r.stages.encoded, r.stages.capture)) }}</dd>
+                </template>
+                <template v-else>
+                  <dt>{{ t('samples') }}</dt><dd>{{ num(r.samples) }}</dd>
+                  <dt>{{ t('fps') }}</dt><dd>{{ num(r.fps, ' FPS') }}</dd>
+                  <dt>{{ t('bitrate') }}</dt><dd>{{ num(r.kbps, ' kb/s') }}</dd>
+                  <dt>{{ t('loss') }}</dt><dd>{{ loss(r.loss_permille) }}</dd>
+                  <dt>{{ t('queue') }}</dt><dd>{{ num(r.queue_peak) }}</dd>
+                </template>
+                <dt>{{ t('rtt') }}</dt><dd>{{ ms(r.rtt_ms) }}</dd>
+                <dt>{{ t('jitter') }}</dt><dd>{{ ms(r.jitter_ms) }}</dd>
+              </dl>
+              <h3>{{ t('flags') }}</h3>
+              <div class="flags">
+                <span v-for="f in flags" :key="f" :class="{yes:featureOn(r.flags, f)}">
+                  <b>{{ featureOn(r.flags, f) ? '✓' : '–' }}</b>{{ t('flag_' + f) }}
+                </span>
+              </div>
+            </template>
+          </section>
+        </div>
+        <p class="hint">{{ t('probeHelp') }} {{ t('performanceHelp') }}</p>
+      </template>
+    </div>
+  </el-drawer>
+</template>
+
+<script setup>
+import { computed, ref, watch } from 'vue'
+import { getSession } from '@/api/diagnostics'
+import { t, groupLabel, pathLabel, stateLabel } from './labels'
+import { empty, featureOn, flags, timeline, duration, osNames, ms, num, seconds, loss, clock } from './format.mjs'
+
+const props = defineProps({ trace: { type: String, required: true } })
+const visible = defineModel({ type: Boolean, required: true })
+const pair = ref(null)
+const failed = ref(false)
+const milestones = new Set(['transport', 'login', 'encoded', 'painted'])
+const lines = computed(() => Object.fromEntries(['viewer', 'host'].map(role => [
+  role, pair.value?.[role] ? timeline(pair.value[role].report) : [],
+])))
+const paths = bits => ['TCP', 'UDP', 'IPv6', 'WebRTC', 'QUIC / IPv6']
+  .filter((_, i) => bits & (1 << i)).join(' · ') || empty
+function splitState(r) {
+  if (r.split_active) return t('active')
+  if (r.stages.split != null) return t('dropped')
+  return t(r.stages.requested != null ? 'requested' : 'unseen')
+}
+let pending = 0
+function clear() {
+  if (visible.value) return
+  pending++
+  pair.value = null
+}
+async function load() {
+  if (!visible.value || !props.trace) return
+  const id = ++pending
+  pair.value = null
+  failed.value = false
+  try {
+    const { data } = await getSession(props.trace)
+    if (id === pending && visible.value) pair.value = data
+  } catch {
+    if (id === pending) failed.value = true
+  }
+}
+watch([visible, () => props.trace], load)
+</script>
+
+<style scoped lang="scss">
+.detail {
+  --signal: #08796c;
+  color: var(--app-text); font-size: 13px; line-height: 1.55; font-variant-numeric: tabular-nums;
+}
+:global(html.dark .detail) { --signal: #65d6bf; }
+code { font: 12px var(--app-font-mono); overflow-wrap: anywhere; color: var(--app-text-secondary); }
+.hint { font-size: 12px; color: var(--app-text-secondary); margin: 12px 0; }
+.sides { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+section { min-width: 0; border: 1px solid var(--app-border); border-radius: var(--app-radius); padding: 17px; }
+header { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+h2, h3, p { margin: 0; }
+h2 { font-size: 16px; font-weight: 600; }
+h3 { font-size: 14px; margin: 16px 0 10px; border-top: 1px solid var(--app-border); padding-top: 14px; }
+.system, .muted { color: var(--app-text-muted); margin: 6px 0 14px; }
+.warn { color: var(--el-color-danger); }
+dl { margin: 8px 0 0; display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 6px 8px; }
+dt { color: var(--app-text-secondary); }
+dd { text-align: right; margin: 0; overflow-wrap: anywhere; }
+ol, ul { list-style: none; margin: 0; padding: 0; }
+li, .subhead { display: grid; grid-template-columns: minmax(0,1fr) minmax(72px, auto) minmax(70px, auto); gap: 6px; align-items: center; }
+li { padding: 5px 0; overflow-wrap: anywhere; }
+.subhead { margin: 16px 0 8px; padding-top: 14px; border-top: 1px solid var(--app-border); }
+.subhead h3 { margin: 0; padding-top: 0; border: 0; }
+li small, .subhead span { color: var(--app-text-muted); font-size: 12px; text-align: right; }
+strong, b { text-align: right; font-weight: 500; }
+ol {
+  li { position: relative; padding-left: 16px; }
+  li::before { content: ''; position: absolute; top: 0; bottom: 0; left: 4px; width: 1px; background: var(--app-border-strong); }
+  li::after { content: ''; position: absolute; left: 1px; width: 7px; height: 7px; background: var(--app-border-strong); border-radius: 50%; }
+  li:first-child::before { top: 50%; }
+  li:last-child::before { bottom: 50%; }
+  .milestone { color: var(--signal); font-weight: 600; }
+  .milestone::after { background: var(--signal); }
+}
+.highlights { background: var(--app-surface-muted); padding: 10px 12px; border-radius: 6px; }
+.flags { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 7px; color: var(--app-text-muted); }
+.flags span { display: flex; align-items: baseline; gap: 6px; }
+.flags b { width: 12px; text-align: center; }
+.yes { color: var(--app-text); b { color: var(--signal); } }
+@media (max-width: 760px) {
+  .sides { grid-template-columns: minmax(0,1fr); }
+  section { padding: 12px; }
+}
+</style>
