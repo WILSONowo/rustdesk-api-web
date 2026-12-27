@@ -33,7 +33,7 @@
     "One": "用户信息"
   },
   "ParamRequired": {
-    "One": "{param} 是必须的"
+    "One": "请填写{param}"
   },
   "HasBind": {
     "One": "已绑定"
@@ -48,7 +48,7 @@
     "One": "绑定"
   },
   "Confirm?": {
-    "One": "确定{param}?"
+    "One": "确定要{param}吗？"
   },
   "Cancel": {
     "One": "取消"
@@ -138,13 +138,13 @@
     "One": "普通组"
   },
   "CommonGroupNote": {
-    "One": "只有管理员才能查看群组成员及其设备"
+    "One": "仅管理员可查看组内成员及其设备"
   },
   "SharedGroup": {
     "One": "共享组"
   },
   "SharedGroupNote": {
-    "One": "所有用户都可以查看群组成员及其设备"
+    "One": "所有用户均可查看组内成员及其设备"
   },
   "Nickname": {
     "One": "昵称"
@@ -156,7 +156,7 @@
     "One": "用户地址簿"
   },
   "IsAdmin": {
-    "One": "是否管理员"
+    "One": "管理员"
   },
   "PleaseInputNewPassword": {
     "One": "请输入新密码"
@@ -165,25 +165,25 @@
     "One": "自动注册"
   },
   "AutoRegisterNote": {
-    "One": "如果启用，则当用户使用 OAuth 登录时，将自动注册一个帐户，而无需绑定现有帐户"
+    "One": "首次通过 OAuth 登录时自动创建账号。"
   },
   "ThirdName": {
-    "One": "第三方名称"
+    "One": "服务名称"
   },
   "Close": {
     "One": "关闭"
   },
   "OauthBinding": {
-    "One": "您正在授权绑定"
+    "One": "绑定第三方账号"
   },
   "OauthLogining": {
-    "One": "您正在授权登录"
+    "One": "授权登录"
   },
   "OauthCloseNote": {
-    "One": "如不是您发起的授权，请直接关闭页面"
+    "One": "请确认这是你发起的请求。如有疑问，请关闭此页。"
   },
   "OperationSuccessAndCloseAfter3Seconds": {
-    "One": "操作成功，3秒后将自动关闭页面"
+    "One": "授权成功，页面将在 3 秒后关闭。"
   },
   "ConfirmOauth": {
     "One": "确认授权"
@@ -219,16 +219,16 @@
     "One": "用户管理"
   },
   "UserAdd": {
-    "One": "用户添加"
+    "One": "添加用户"
   },
   "UserEdit": {
-    "One": "用户编辑"
+    "One": "编辑用户"
   },
   "TagsManage": {
     "One": "标签管理"
   },
   "OauthManage": {
-    "One": "Oauth管理"
+    "One": "OAuth 管理"
   },
   "LoginLog": {
     "One": "登录日志"
@@ -249,7 +249,7 @@
     "One": "{param} 天前"
   },
   "MonthsAgo": {
-    "One": "{param} 月前"
+    "One": "{param} 个月前"
   },
   "YearsAgo": {
     "One": "{param} 年前"
@@ -273,7 +273,7 @@
     "One": "批量删除"
   },
   "PleaseSelectData": {
-    "One": "请选择数据"
+    "One": "请先选择要操作的记录"
   },
   "PasswordType": {
     "One": "密码类型"
@@ -285,13 +285,13 @@
     "One": "固定密码"
   },
   "FixedPasswordWarning": {
-    "One": "固定密码可能存在泄露风险，请谨慎使用，建议使用一次性密码"
+    "One": "临时分享时，建议使用一次性密码。固定密码可重复使用，请妥善保管。"
   },
   "ExpireTime": {
     "One": "过期时间"
   },
   "ShareByWebClient": {
-    "One": "通过 Web Client 分享"
+    "One": "通过网页端分享"
   },
   "Minutes": {
     "One": "{param} 分钟"
@@ -306,7 +306,7 @@
     "One": "{param} 周"
   },
   "Months": {
-    "One": "{param} 月"
+    "One": "{param} 个月"
   },
   "Forever": {
     "One": "永久"
@@ -315,25 +315,25 @@
     "One": "错误"
   },
   "IDNotExist": {
-    "One": "ID 不存在"
+    "One": "找不到该设备，请核对设备 ID"
   },
   "RemoteDesktopOffline": {
-    "One": "远程电脑不在线"
+    "One": "对方设备已离线"
   },
   "KeyMismatch": {
-    "One": "KEY不匹配"
+    "One": "服务器公钥不匹配"
   },
   "KeyOveruse": {
-    "One": "KEY使用过度"
+    "One": "已达到密钥使用上限"
   },
   "Link": {
     "One": "链接"
   },
   "CopySuccess": {
-    "One": "复制成功"
+    "One": "已复制"
   },
   "CopyFailed": {
-    "One": "复制失败"
+    "One": "复制失败，请手动复制"
   },
   "Timeout": {
     "One": "超时"
@@ -381,16 +381,16 @@
     "One": "序号"
   },
   "ToRemote": {
-    "One": "到远程"
+    "One": "发送到远程设备"
   },
   "ToLocal": {
-    "One": "到本地"
+    "One": "接收到本机"
   },
   "AddressBookName": {
     "One": "地址簿名称"
   },
   "AddressBookCollection": {
-    "One": "地址簿集"
+    "One": "地址簿列表"
   },
   "AddRule": {
     "One": "添加规则"
@@ -423,43 +423,43 @@
     "One": "地址簿名称"
   },
   "MyAddressBookTips": {
-    "One": "\"我的地址簿\"是系统默认，不可修改、删除"
+    "One": "“我的地址簿”是系统保留的默认地址簿，名称固定，无法删除。"
   },
   "LastOnlineIp": {
-    "One": "最后在线IP"
+    "One": "最近在线 IP"
   },
   "or login in with": {
-    "One": "或使用以下登陆"
+    "One": "其他登录方式"
   },
   "Optional, default is": {
-    "One": "可选, 默认值是"
+    "One": "选填，默认值为"
   },
   "Check your IdP docs, without": {
-    "One": "检查IdP的文档, 不包含"
+    "One": "请按身份提供商的说明填写，省略末尾的"
   },
   "For OIDC login without a password, enter any 4-20 letters": {
-    "One": "如果通过 OIDC 登录且未设置密码，请输入任意 4-20 个字符"
+    "One": "仅通过 OIDC 登录且尚未设置密码时，可输入任意 4–20 个字符"
   },
   "OldPassword": {
-    "One": "旧密码"
+    "One": "当前密码"
   },
   "NewPassword": {
     "One": "新密码"
   },
   "NewPasswordEqualOldPassword": {
-    "One": "新密码不能与旧密码相同"
+    "One": "请选择与当前密码不同的新密码"
   },
   "ConfirmPassword": {
     "One": "确认密码"
   },
   "PasswordNotMatchConfirmPassword": {
-    "One": "密码与确认密码不匹配"
+    "One": "两次输入的密码不一致"
   },
   "ToLogin": {
-    "One": "去登录"
+    "One": "登录"
   },
   "UserToken": {
-    "One": "用户Token"
+    "One": "登录令牌"
   },
   "Email": {
     "One": "邮箱"
@@ -489,7 +489,7 @@
     "One": "秒"
   },
   "Captcha": {
-    "One": "验证码"
+    "One": "图形验证码"
   },
   "ServerCmd": {
     "One": "服务端命令"
@@ -507,7 +507,7 @@
     "One": "不可用"
   },
   "ServerCmdTips": {
-    "One": "此处功能为实验性质，请确保api和 hbbs/hbbr 处于同一回环地址下，更多说明请参考 {wiki}"
+    "One": "使用此实验功能前，请将 API 与 hbbs、hbbr 部署在同一网络命名空间。详见 {wiki}。"
   },
   "Refresh": {
     "One": "刷新"
@@ -516,7 +516,7 @@
     "One": "保存"
   },
   "SendCustom": {
-    "One": "发送自定义"
+    "One": "发送自定义命令"
   },
   "Send": {
     "One": "发送"
@@ -534,16 +534,16 @@
     "One": "导入"
   },
   "Drop file here or click to upload": {
-    "One": "将文件拖到此处或单击上传"
+    "One": "拖放文件到这里，或点击选择文件"
   },
   "Please upload csv file": {
-    "One": "请上传csv文件"
+    "One": "请选择 CSV 文件"
   },
   "Columns": {
     "One": "列"
   },
   "You can reference export file": {
-    "One": "您可以参考导出文件"
+    "One": "文件格式可参考导出的 CSV 文件"
   },
   "Remark": {
     "One": "备注"
@@ -552,13 +552,13 @@
     "One": "注册申请已提交"
   },
   "PendingApprovalHelp": {
-    "One": "请等待管理员审核。审核通过后，可使用此账号登录网页和 RustDesk 客户端。"
+    "One": "管理员审核通过后，即可登录网页和 RustDeskRev 客户端。"
   },
   "RegistrationApprovalNotice": {
-    "One": "请先验证邮箱，再提交注册申请。管理员审核通过后才能登录。"
+    "One": "验证邮箱并提交申请，管理员审核通过后即可登录。"
   },
   "RegistrationPasswordLength": {
-    "One": "密码长度为 8–32 个字符"
+    "One": "密码需为 8–32 个字符"
   },
   "AllStatuses": {
     "One": "全部状态"
@@ -570,7 +570,7 @@
     "One": "已启用"
   },
   "AccountDisabled": {
-    "One": "已禁用／已拒绝"
+    "One": "已禁用或已拒绝"
   },
   "RegistrationReview": {
     "One": "注册审核"
@@ -582,10 +582,10 @@
     "One": "拒绝"
   },
   "ApproveRegistrationConfirm": {
-    "One": "允许账号 {username} 登录并使用通讯录？"
+    "One": "通过 {username} 的注册申请并启用账号吗？"
   },
   "RejectRegistrationConfirm": {
-    "One": "拒绝账号 {username} 的注册申请？该账号将保持禁用。"
+    "One": "拒绝 {username} 的注册申请吗？该账号将保持停用。"
   },
   "EmailCode": {
     "One": "邮箱验证码"
@@ -594,10 +594,10 @@
     "One": "发送验证码"
   },
   "EmailCodeRequested": {
-    "One": "如果邮箱可用于本次操作，验证码将发送到该邮箱，请检查收件箱或垃圾邮件。"
+    "One": "如果邮箱符合验证条件，你会收到一封验证码邮件。也请查看垃圾邮件。"
   },
   "NoEmailBound": {
-    "One": "未填写邮箱"
+    "One": "暂未绑定邮箱"
   },
   "EmailVerified": {
     "One": "已验证"
@@ -615,40 +615,40 @@
     "One": "绑定或更换邮箱"
   },
   "EmailBindingHelp": {
-    "One": "输入当前账号密码，并验证目标邮箱。已有账号无需补验证即可继续登录；邮箱验证后才能用于找回密码。"
+    "One": "输入当前密码和新邮箱收到的验证码。绑定后，可通过这个邮箱重置密码。"
   },
   "MailUnavailableHint": {
-    "One": "邮件服务尚未配置或暂不可用，请联系管理员。已有账号仍可正常登录。"
+    "One": "邮件服务暂不可用，请稍后重试或联系管理员。"
   },
   "CurrentPassword": {
     "One": "当前密码"
   },
   "ValidEmailRequired": {
-    "One": "请输入有效邮箱地址"
+    "One": "请输入有效的邮箱地址"
   },
   "EmailCodeLength": {
-    "One": "请输入 8 位数字验证码"
+    "One": "请输入邮件中的 8 位数字验证码"
   },
   "EmailBindingSuccess": {
     "One": "邮箱已验证并绑定"
   },
   "PasswordResetSuccess": {
-    "One": "密码已重置，请重新登录"
+    "One": "密码已重置，请使用新密码登录"
   },
   "PasswordResetHelp": {
-    "One": "使用已验证的绑定邮箱找回密码。重置成功后，所有设备上的旧登录会话将失效。"
+    "One": "使用已验证的邮箱重置密码。重置后，所有设备都需要重新登录。"
   },
   "AccountCenter": {
     "One": "账号中心"
   },
   "LoginAccountHelp": {
-    "One": "登录后管理你的设备与通讯录。"
+    "One": "登录后即可管理设备和地址簿。"
   },
   "ServerCommandsDisabled": {
     "One": "服务端命令未启用"
   },
   "ServerCommandsHelp": {
-    "One": "当前部署提供账号与通讯录服务，未接入 hbbs / hbbr 命令接口。这不影响账号登录、通讯录或客户端远控。该功能需要兼容命令接口的服务端，并与 API 处于同一网络空间。"
+    "One": "如需发送命令，请启用 hbbs 和 hbbr 的命令接口，并确保 API 能通过本机回环地址访问这两个服务。"
   },
   "AlreadyHaveAccountLogin": {
     "One": "已有账号，登录"
@@ -660,7 +660,7 @@
     "One": "客户端下载与配置"
   },
   "ClientResourcesIntro": {
-    "One": "下载适合你设备的客户端，然后导入服务器配置。"
+    "One": "在两台设备上安装 RustDeskRev，并导入同一条线路的配置。"
   },
   "RevDiagnostics": {
     "One": "运行诊断"
@@ -696,19 +696,19 @@
     "One": "重试"
   },
   "Diag_error": {
-    "One": "未能读取诊断数据，请检查 API 是否已启用诊断服务。"
+    "One": "诊断数据加载失败。请重试，或检查 API 的诊断服务设置。"
   },
   "Diag_noReports": {
     "One": "暂无会话数据"
   },
   "Diag_noMatching": {
-    "One": "没有符合条件的会话"
+    "One": "当前筛选条件下暂无会话"
   },
   "Diag_noData": {
-    "One": "暂无测量值"
+    "One": "暂无数据"
   },
   "Diag_noReportsDetail": {
-    "One": "此处只统计已同意发送诊断数据的设备。请检查时间、版本与系统筛选。"
+    "One": "试试扩大时间范围，或选择全部版本和系统。"
   },
   "Diag_attempts": {
     "One": "连接尝试"
@@ -729,10 +729,10 @@
     "One": "首帧回调"
   },
   "Diag_firstMedian": {
-    "One": "首帧中位数"
+    "One": "首帧耗时中位数"
   },
   "Diag_exAuth": {
-    "One": "扣除授权阶段"
+    "One": "扣除授权耗时"
   },
   "Diag_hostSamples": {
     "One": "被控端报告"
@@ -744,16 +744,16 @@
     "One": "被控端"
   },
   "Diag_perViewer": {
-    "One": "每次连接按控制端去重，直连率以登录成功的会话为分母。"
+    "One": "每次连接按控制端统计一次。直连率为登录成功的会话中采用直连的比例。"
   },
   "Diag_range": {
-    "One": "按北京时间统计，明细保留 14 天，汇总保留 90 天。"
+    "One": "时间均为北京时间。会话明细保留 14 天，汇总数据保留 90 天。"
   },
   "Diag_trend": {
     "One": "连接趋势"
   },
   "Diag_trendEmpty": {
-    "One": "只有被控端数据，无法计算控制端成功率。"
+    "One": "目前只有被控端报告。收到控制端报告后，这里会显示连接成功率。"
   },
   "Diag_direct": {
     "One": "首次直连"
@@ -765,10 +765,10 @@
     "One": "未连接或未知"
   },
   "Diag_timing": {
-    "One": "首帧分解"
+    "One": "首帧耗时明细"
   },
   "Diag_timingHelp": {
-    "One": "分位数按阶段独立估算，样本可能不同，不能相加。两端使用各自的时钟。"
+    "One": "各阶段的分位数按各自的样本计算。查看整体用时，请参考首帧总耗时。"
   },
   "Diag_samples": {
     "One": "样本"
@@ -825,13 +825,13 @@
     "One": "编码后端"
   },
   "Diag_flagsHelp": {
-    "One": "各项可同时开启，同一会话可能计入多行。"
+    "One": "同一会话会计入它启用的每个选项。"
   },
   "Diag_hostHelp": {
-    "One": "仅统计被控端可观测的编码与采集信息。"
+    "One": "编码与采集数据来自被控端。"
   },
   "Diag_misleading": {
-    "One": "匿名报告可能缺失或重复提交，仅用于趋势分析。"
+    "One": "数据来自参与“诊断与改进”的设备，反映这部分设备的连接趋势。"
   },
   "Diag_hostCount": {
     "One": "报告数"
@@ -879,7 +879,7 @@
     "One": "已请求"
   },
   "Diag_unseen": {
-    "One": "未观测到"
+    "One": "暂无记录"
   },
   "Diag_fallbackCount": {
     "One": "回退次数"
@@ -891,10 +891,10 @@
     "One": "信令请求 / 响应"
   },
   "Diag_probeCount": {
-    "One": "增强探测 / 命中"
+    "One": "增强探测发送 / 命中"
   },
   "Diag_probeHelp": {
-    "One": "增强探测只计首次连接中成功发出的 MP 探测包和经过校验的匹配响应，不代表全程 UDP 丢包。"
+    "One": "这里统计首次连接时发出的增强探测包和通过校验的响应。查看会话中的丢包情况，请参考“丢包率”。"
   },
   "Diag_sessions": {
     "One": "连接记录"
@@ -903,10 +903,10 @@
     "One": "会话详情"
   },
   "Diag_detailMissing": {
-    "One": "无法读取此会话，记录可能已过期。"
+    "One": "这条记录可能已过期，请刷新连接记录。"
   },
   "Diag_sessionHelp": {
-    "One": "最近 14 天内每次连接显示一行，时间为服务器首次收到报告的时间。"
+    "One": "显示最近 14 天的连接，每行一次。时间以服务器首次收到报告为准。"
   },
   "Diag_firstSeen": {
     "One": "首次上报"
@@ -930,7 +930,7 @@
     "One": "加载更多"
   },
   "Diag_allRoutes": {
-    "One": "全部最新线路"
+    "One": "全部线路"
   },
   "Diag_allIssues": {
     "One": "全部异常分类"
@@ -966,7 +966,7 @@
     "One": "连接时间线"
   },
   "Diag_clockHelp": {
-    "One": "各端从本端开始处理连接时计时。授权阶段包括协议和用户等待，首帧回调不等于物理屏幕显示时间。"
+    "One": "两端各自从开始处理连接时计时。授权耗时包括协议处理和等待确认，首帧耗时计至界面收到首帧回调。"
   },
   "Diag_window": {
     "One": "末次上报"
@@ -978,19 +978,19 @@
     "One": "间隔"
   },
   "Diag_missing": {
-    "One": "此端未上报或记录已过期"
+    "One": "暂无此端的报告"
   },
   "Diag_performance": {
     "One": "性能采样"
   },
   "Diag_performanceHelp": {
-    "One": "帧率与速率为采样均值，延迟与丢包率取末次可用值，队列为采样峰值。"
+    "One": "帧率和速率显示采样均值，延迟和丢包率显示最近一次测量值，队列显示峰值。"
   },
   "Diag_attempted": {
-    "One": "信令中携带的候选"
+    "One": "信令中的候选地址"
   },
   "Diag_flags": {
-    "One": "网络开关"
+    "One": "网络选项"
   },
   "Diag_show": {
     "One": "查看"
@@ -1029,7 +1029,7 @@
     "One": "已登录"
   },
   "Diag_state_frame": {
-    "One": "已出帧"
+    "One": "已收到首帧"
   },
   "Diag_state_sample": {
     "One": "采样中"
@@ -1113,19 +1113,19 @@
     "One": "发出增强探测"
   },
   "Diag_stage_replied": {
-    "One": "探测命中"
+    "One": "收到有效探测响应"
   },
   "Diag_stage_signal": {
     "One": "信令响应"
   },
   "Diag_stage_transport": {
-    "One": "传输建立"
+    "One": "建立传输连接"
   },
   "Diag_stage_secure": {
     "One": "加密握手"
   },
   "Diag_stage_challenge": {
-    "One": "收到或发出授权请求"
+    "One": "收发授权请求"
   },
   "Diag_stage_credentials": {
     "One": "提交登录请求"
@@ -1143,7 +1143,7 @@
     "One": "首帧编码完成"
   },
   "Diag_stage_receive": {
-    "One": "登录至收帧"
+    "One": "登录至收到首帧"
   },
   "Diag_stage_received": {
     "One": "首帧接收"
@@ -1179,10 +1179,10 @@
     "One": "登录至首帧"
   },
   "Diag_stage_without_auth": {
-    "One": "扣除授权阶段"
+    "One": "扣除授权耗时"
   },
   "ManageClientResources": {
-    "One": "客户端下载设置"
+    "One": "管理下载与配置"
   },
   "ClientDownloads": {
     "One": "客户端下载"
@@ -1194,31 +1194,31 @@
     "One": "暂未提供"
   },
   "ClientVersionUnspecified": {
-    "One": "选择适合设备的安装包"
+    "One": "按设备系统和架构选择"
   },
   "DownloadsNotConfigured": {
-    "One": "管理员尚未提供客户端下载链接。"
+    "One": "暂无下载链接，请联系管理员。"
   },
   "QuickServerImport": {
-    "One": "服务器配置快捷导入"
+    "One": "导入服务器配置"
   },
   "QuickServerImportHelp": {
-    "One": "复制后，打开 RustDesk「设置 → 网络」，解锁并选择「导入服务器配置」，然后应用。"
+    "One": "复制导入代码，在 RustDeskRev 中打开“设置 → 网络”，解锁后选择“导入服务器配置”，再点击“应用”。"
   },
   "CopyServerImportCode": {
     "One": "复制导入代码"
   },
   "ServerImportCode": {
-    "One": "服务器配置导入代码"
+    "One": "服务器导入代码"
   },
   "ImportCodeNotConfigured": {
-    "One": "管理员尚未配置导入代码，请稍后再试。"
+    "One": "请联系管理员获取导入代码。"
   },
   "ClientResourcesLoadFailed": {
-    "One": "暂时无法加载客户端下载配置，请重试。"
+    "One": "下载和配置信息加载失败，请重试。"
   },
   "DownloadSettingsHelp": {
-    "One": "可填写完整的 HTTP / HTTPS 下载链接，或本站路径（如 /downloads/rustdesk.exe）。留空时显示“暂未提供”；关闭展示可隐藏该条目。"
+    "One": "填写 HTTP、HTTPS 链接或本站路径（如 /downloads/client.exe）。链接留空时显示“暂未提供”，关闭“展示给用户”可隐藏此项。"
   },
   "AddDownload": {
     "One": "添加下载项"
@@ -1242,31 +1242,31 @@
     "One": "下载链接"
   },
   "DownloadURLInvalid": {
-    "One": "请输入 HTTP / HTTPS 链接或以单个 / 开头的本站路径。"
+    "One": "请填写 HTTP、HTTPS 链接或以单个 / 开头的本站路径。"
   },
   "ImportCodeSettingsHelp": {
-    "One": "在已正确配置的 RustDesk 客户端中，打开「设置 → 网络 → 导出服务器配置」，将复制的内容原样粘贴到下方。保存后用户即可复制；留空则停用复制入口。这里不会修改运行中的 ID、中继或 API 服务配置。"
+    "One": "在已配置好的客户端中，打开“设置 → 网络”，选择“导出服务器配置”。将代码粘贴到下方，保存后用户即可复制。清空代码可停用对应入口。"
   },
   "ImportCodePlaceholder": {
-    "One": "粘贴客户端导出的服务器配置代码"
+    "One": "粘贴客户端导出的配置代码"
   },
   "UnsavedClientResources": {
     "One": "有未保存的修改"
   },
   "ClientResourcesSavedHint": {
-    "One": "保存后，用户重新打开或刷新页面即可获取最新配置。"
+    "One": "保存后，用户刷新页面即可看到最新配置。"
   },
   "SaveClientResources": {
     "One": "保存设置"
   },
   "ClientResourcesSaved": {
-    "One": "客户端下载与导入配置已保存"
+    "One": "下载与配置已保存"
   },
   "ViewUserinfo": {
-    "One": "查看用户页面"
+    "One": "查看用户概览"
   },
   "DiscardClientResources": {
-    "One": "离开页面会丢失尚未保存的修改，确定离开吗？"
+    "One": "有修改尚未保存，确定放弃修改并离开吗？"
   },
   "DiscardChanges": {
     "One": "放弃修改"
@@ -1278,7 +1278,7 @@
     "One": "选填"
   },
   "CaptchaPlaceholder": {
-    "One": "请输入图中字符"
+    "One": "请输入图中的字符"
   },
   "RefreshCaptcha": {
     "One": "换一张"
@@ -1287,7 +1287,7 @@
     "One": "加载中…"
   },
   "RegistrationCaptchaHint": {
-    "One": "发送邮箱验证码前填写；收到邮箱验证码后可直接注册。"
+    "One": "输入图形验证码后，即可获取邮箱验证码。"
   },
   "IdentityChecking": {
     "One": "正在检查…"
@@ -1296,145 +1296,145 @@
     "One": "可以使用"
   },
   "IdentityCheckFailed": {
-    "One": "暂时无法检查，请重试"
+    "One": "暂时无法验证，请重试"
   },
   "RegistrationUsernameUsed": {
-    "One": "用户名已被使用，请更换或登录已有账号"
+    "One": "用户名已被占用，请换一个或登录已有账号"
   },
   "RegistrationEmailUsed": {
-    "One": "邮箱已被使用，请更换或登录已有账号"
+    "One": "邮箱已被使用，请换一个或登录已有账号"
   },
   "RegistrationUsernameLength": {
-    "One": "用户名长度为 2–32 个字符"
+    "One": "用户名需为 2–32 个字符"
   },
   "SetupDownload": {
-    "One": "1. 下载对应系统的客户端"
+    "One": "1. 下载并安装客户端"
   },
   "BackupServerImport": {
-    "One": "备用线路配置"
+    "One": "备用线路（可选）"
   },
   "BackupServerImportHelp": {
-    "One": "主线路异常时，可在控制端和被控端导入这份配置。本线路不支持IPv6。"
+    "One": "主线路异常时，请在控制端和被控端都导入这份配置。备用线路仅支持 IPv4。"
   },
   "SetupImport": {
-    "One": "导入服务器配置"
+    "One": "导入主线路配置"
   },
   "SetupVerify": {
-    "One": "验证连接"
+    "One": "测试连接"
   },
   "AccountPasswordBoundary": {
-    "One": "平台账号密码用于登录本平台；远控密码由被控电脑单独设置。登录账号不代表已获得远控权限。"
+    "One": "用账号密码登录 RustDeskRev。连接设备时，请输入该设备的远控密码，或请对方确认连接。"
   },
   "ConnectionScenario": {
     "One": "使用场景"
   },
   "OwnComputer": {
-    "One": "长期连接我的电脑"
+    "One": "连接自己的电脑"
   },
   "HelpSomeone": {
-    "One": "临时帮助他人"
+    "One": "临时协助他人"
   },
   "UnattendedService": {
-    "One": "在被控电脑安装 RustDesk，启用系统服务和开机启动；macOS 还需允许屏幕录制和辅助功能权限。"
+    "One": "在被控电脑上启用 RustDeskRev 服务并设置开机自启。使用 macOS 时，还需授予屏幕录制和辅助功能权限。"
   },
   "UnattendedPassword": {
-    "One": "设置独立的高强度固定远控密码，在支持的平台启用双因素认证，妥善保管访问凭据。"
+    "One": "设置一个独立的高强度远控密码。如果设备支持，建议开启双重验证。"
   },
   "UnattendedVerify": {
-    "One": "从另一台设备连接，再依次测试锁屏、重启未登录和短暂断网后的恢复，记录实际通过的条件。"
+    "One": "从另一台设备连接，再试试锁屏、重启或网络恢复后能否重新连接。"
   },
   "HelpInstall": {
-    "One": "双方使用相同的服务器配置，在需要帮助的电脑上打开 RustDesk。"
+    "One": "请对方打开 RustDeskRev，确认两台设备使用同一条线路。"
   },
   "HelpCode": {
-    "One": "仅向可信的协助者提供设备 ID 和临时密码，或在被控端确认连接请求。"
+    "One": "请对方提供设备 ID 并确认连接。使用临时密码时，只与信任的人分享。"
   },
   "HelpFinish": {
-    "One": "协助结束后断开会话，刷新临时密码，并移除不再需要的长期访问设置。"
+    "One": "协助结束后断开连接，请对方刷新临时密码，关闭不再需要的长期访问权限。"
   },
   "EndpointVerificationBoundary": {
-    "One": "本页检查账号服务与配置；被控电脑是否可连接，需要实际发起远控验证。"
+    "One": "两端都显示“就绪”后，在控制端输入对方的设备 ID，点击“连接”。"
   },
   "CheckAccountService": {
     "One": "检查服务与配置"
   },
   "ExportDiagnostics": {
-    "One": "导出诊断报告"
+    "One": "导出检查报告"
   },
   "DiagnosticId": {
-    "One": "诊断编号"
+    "One": "检查编号"
   },
   "ServiceCheckFailed": {
-    "One": "服务检查失败。请确认网络和登录状态后重试。"
+    "One": "检查失败，请确认网络连接和登录状态后重试。"
   },
   "CheckPassed": {
-    "One": "可用 / 已配置"
+    "One": "通过"
   },
   "CheckNeedsAttention": {
-    "One": "需要检查"
+    "One": "待检查"
   },
   "AccountService": {
-    "One": "账号服务响应"
+    "One": "账号服务"
   },
   "AccountDatabase": {
-    "One": "账号数据库连接"
+    "One": "数据库连接"
   },
   "ResourceSettings": {
-    "One": "下载配置可读取"
+    "One": "读取客户端配置"
   },
   "IdServerSettings": {
-    "One": "ID 服务器地址已配置"
+    "One": "ID 服务器地址"
   },
   "PublicKeyFormat": {
     "One": "服务器公钥格式"
   },
   "TelemetryMayReport": {
-    "One": "允许接收设备报告，但不代表任何设备当前在线。"
+    "One": "设备状态同步已开启"
   },
   "TelemetryUnavailable": {
-    "One": "仅账号服务模式下，无法提供实时设备状态。"
+    "One": "状态同步已关闭"
   },
   "IssueConfiguration": {
     "One": "服务器地址或公钥不匹配"
   },
   "IssueConfigurationHelp": {
-    "One": "在两端重新导入当前配置，请管理员核对 ID 服务器地址及公钥。格式正确不代表公钥匹配。"
+    "One": "请在两台设备上重新导入同一条线路的配置。若仍有提示，请管理员核对 ID 服务器地址和公钥。"
   },
   "IssueOffline": {
-    "One": "设备离线或未获取 ID"
+    "One": "设备离线或没有设备 ID"
   },
   "IssueOfflineHelp": {
-    "One": "确认电脑已开机联网、RustDesk 正在运行，检查休眠、开机服务和防火墙设置。"
+    "One": "确认设备已联网且 RustDeskRev 正在运行。若设备经常离线，请检查休眠、开机自启和防火墙设置。"
   },
   "IssueAccount": {
-    "One": "账号待审核或登录被拒绝"
+    "One": "账号待审核或登录失败"
   },
   "IssueAccountHelp": {
-    "One": "待审核账号需管理员批准。密码失败过多时需等待限制解除；修改远控密码不会改变平台账号密码。"
+    "One": "注册后请等待管理员审核。登录时使用账号密码，若尝试次数过多，请稍后再试。"
   },
   "IssueRelay": {
     "One": "直连或中继连接失败"
   },
   "IssueRelayHelp": {
-    "One": "可换一个网络尝试，请管理员检查中继健康、容量和维护状态。切换中继可能需要重新建立连接。"
+    "One": "尝试切换网络后重新连接。若多台设备都遇到问题，请管理员检查中继服务和带宽。"
   },
   "IssuePermissions": {
     "One": "黑屏或无法操作"
   },
   "IssuePermissionsHelp": {
-    "One": "检查被控端屏幕录制、辅助功能权限、系统服务和显示器配置；管理员提权弹窗需要单独测试。"
+    "One": "请检查被控端的屏幕录制和辅助功能权限，再确认系统服务正在运行、显示器已启用。"
   },
   "IssueWake": {
-    "One": "唤醒关机电脑"
+    "One": "如何远程唤醒电脑？"
   },
   "IssueWakeHelp": {
-    "One": "网络唤醒依赖硬件和网络支持，通常需要同一局域网中有在线辅助设备，不能自行恢复断电或断网。"
+    "One": "确认电脑已接通电源并连接网络，在固件和网卡设置中启用网络唤醒。通常还需要同一局域网内有一台在线设备协助唤醒。"
   },
   "DiagnosticsPrivacy": {
-    "One": "报告只包含检查结果和时间，不含密码、令牌、设备 ID 或服务器地址。诊断编号标识本次导出的检查，不代表已采集远控会话日志。"
+    "One": "报告仅包含本次检查的编号、时间和结果。"
   },
   "DeviceOverview": {
-    "One": "我的设备与共享访问"
+    "One": "设备列表"
   },
   "SharedWithMe": {
     "One": "共享给我"
@@ -1443,25 +1443,25 @@
     "One": "搜索设备 ID 或名称"
   },
   "DeviceLoadFailed": {
-    "One": "设备加载失败，请重试查询。"
+    "One": "设备列表加载失败，请重试。"
   },
   "DeviceStateBoundary": {
-    "One": "最近出现时间来自设备报告，不代表远控一定可用；共享条目可能没有设备状态报告。"
+    "One": "最近 1 分钟内更新过状态的设备显示为“在线”。首次同步后，这里会显示最近在线时间。"
   },
   "NoAccessibleDevices": {
-    "One": "当前没有设备。可在客户端地址簿添加设备，或请所有者共享地址簿。"
+    "One": "在客户端的地址簿中添加设备，或请他人与你共享地址簿。"
   },
   "DeviceOwner": {
     "One": "所属用户"
   },
   "StatusUnknown": {
-    "One": "尚未观测"
+    "One": "暂无状态"
   },
   "ShareRevocationBoundary": {
-    "One": "共享权限控制地址簿访问。到期或撤销不会自动作废已知远控密码，也不会终止已有会话；撤回远控权限还需在被控端更换密码并结束会话。"
+    "One": "共享到期或撤销后，对方将失去地址簿访问权限。如需同时停止远控，请在被控端结束会话并更改远控密码。"
   },
   "ShareRevokeConfirm": {
-    "One": "确定撤销此地址簿共享？如需撤回远控访问，请同时在被控端轮换密码并结束已有会话。"
+    "One": "确定撤销地址簿共享吗？如需同时停止远控，请在被控端结束会话并更改远控密码。"
   },
   "ShareExpires": {
     "One": "共享到期时间"
@@ -1473,7 +1473,7 @@
     "One": "已选 {count} 项"
   },
   "SelectRowsHint": {
-    "One": "勾选表格行后可批量操作"
+    "One": "选择多条记录可批量操作"
   },
   "ColumnSettings": {
     "One": "列设置"
@@ -1509,16 +1509,16 @@
     "One": "个人资料"
   },
   "ChangePasswordHelp": {
-    "One": "建议使用强密码，且不要与其他网站共用。"
+    "One": "请为这个账号设置独立的高强度密码。"
   },
   "LinkedAccounts": {
-    "One": "第三方账号绑定"
+    "One": "已关联的第三方账号"
   },
   "WelcomeBack": {
     "One": "欢迎回来，{name}"
   },
   "OverviewIntro": {
-    "One": "在这里查看你的设备、共享访问和客户端下载。"
+    "One": "查看设备状态，或为新设备配置远程连接。"
   },
   "MyDevicesCount": {
     "One": "我的设备"
@@ -1527,22 +1527,22 @@
     "One": "当前在线"
   },
   "OnlineNowHint": {
-    "One": "最近 1 分钟内有上报"
+    "One": "最近 1 分钟内更新过状态"
   },
   "ConnectDevice": {
     "One": "连接设备"
   },
   "ConnectDeviceHelp": {
-    "One": "找到设备后用桌面客户端发起连接。"
+    "One": "选择设备，在客户端中连接"
   },
   "GetClient": {
     "One": "下载客户端"
   },
   "DownloadClientHelp": {
-    "One": "新电脑的客户端下载和服务器导入码。"
+    "One": "获取安装包和服务器配置"
   },
   "AccountSettingsHelp": {
-    "One": "邮箱、密码和第三方账号绑定。"
+    "One": "管理邮箱、密码和第三方账号"
   },
   "Online": {
     "One": "在线"
@@ -1563,7 +1563,7 @@
     "One": "页面不存在"
   },
   "PageNotFoundHelp": {
-    "One": "链接可能已失效，或者你没有访问这个页面的权限。"
+    "One": "请检查链接，或返回概览选择其他页面。"
   },
   "BackToHome": {
     "One": "返回概览"
@@ -1591,5 +1591,20 @@
   },
   "ExpandSidebar": {
     "One": "展开侧栏"
+  },
+  "Connect": {
+    "One": "连接"
+  },
+  "RequestFailed": {
+    "One": "请求失败，请稍后重试"
+  },
+  "NetworkError": {
+    "One": "连接失败，请检查网络后重试"
+  },
+  "RequestTimeout": {
+    "One": "请求超时，请稍后重试"
+  },
+  "SignInAgain": {
+    "One": "登录已过期，请重新登录"
   }
 }

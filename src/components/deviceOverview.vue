@@ -23,7 +23,7 @@
         <el-table-column prop="owner" :label="T('DeviceOwner')" min-width="120" />
         <el-table-column prop="collection" :label="T('AddressBookName')" min-width="130" />
         <el-table-column :label="T('LastOnlineTime')" min-width="170"><template #default="{row}"><online-status :time="row.last_seen > 0 ? row.last_seen : 0" :telemetry="telemetry" /></template></el-table-column>
-        <el-table-column :label="T('Actions')" width="120"><template #default="{row}"><el-button size="small" :disabled="loading" @click="connectByClient(row.id)">{{ T('Link') }}</el-button></template></el-table-column>
+        <el-table-column :label="T('Actions')" width="120"><template #default="{row}"><el-button size="small" :disabled="loading" @click="connectByClient(row.id)">{{ T('Connect') }}</el-button></template></el-table-column>
       </el-table>
       <el-pagination v-model:current-page="page" :page-size="20" :total="total" layout="prev, pager, next" @current-change="load" />
     </template>

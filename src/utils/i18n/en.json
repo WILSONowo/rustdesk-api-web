@@ -33,7 +33,7 @@
     "One": "User Info"
   },
   "ParamRequired": {
-    "One": "{param} is required"
+    "One": "Enter {param}"
   },
   "HasBind": {
     "One": "Has bind"
@@ -48,7 +48,7 @@
     "One": "To Bind"
   },
   "Confirm?": {
-    "One": "{param} Confirm?"
+    "One": "Confirm {param}?"
   },
   "Cancel": {
     "One": "Cancel"
@@ -138,13 +138,13 @@
     "One": "Common Group"
   },
   "CommonGroupNote": {
-    "One": "Only admins can see group members and their devices"
+    "One": "Only admins can see group members and their devices."
   },
   "SharedGroup": {
     "One": "Shared Group"
   },
   "SharedGroupNote": {
-    "One": "All users can see group members and their devices"
+    "One": "All users can see group members and their devices."
   },
   "Nickname": {
     "One": "Nickname"
@@ -156,7 +156,7 @@
     "One": "User Address Book"
   },
   "IsAdmin": {
-    "One": "Is Admin"
+    "One": "Administrator"
   },
   "PleaseInputNewPassword": {
     "One": "Please input new password"
@@ -165,25 +165,25 @@
     "One": "Auto Register"
   },
   "AutoRegisterNote": {
-    "One": "If Enable,An account will be automatically registered when a user logs in with OAuth without binding an existing account"
+    "One": "Create an account on the first OAuth sign-in."
   },
   "ThirdName": {
-    "One": "Third Name"
+    "One": "Provider name"
   },
   "Close": {
     "One": "Close"
   },
   "OauthBinding": {
-    "One": "You are authorizing the binding"
+    "One": "Link account"
   },
   "OauthLogining": {
-    "One": "You are authorizing the login"
+    "One": "Authorize sign-in"
   },
   "OauthCloseNote": {
-    "One": "If it is not authorized by you, please close the page directly"
+    "One": "Only approve a request you started. Otherwise, close this page."
   },
   "OperationSuccessAndCloseAfter3Seconds": {
-    "One": "Operation Success,Close after 3 seconds"
+    "One": "Authorized. This page will close in 3 seconds."
   },
   "ConfirmOauth": {
     "One": "Confirm Oauth"
@@ -219,16 +219,16 @@
     "One": "Users"
   },
   "UserAdd": {
-    "One": "User Add"
+    "One": "Add user"
   },
   "UserEdit": {
-    "One": "User Edit"
+    "One": "Edit user"
   },
   "TagsManage": {
     "One": "Tags"
   },
   "OauthManage": {
-    "One": "Oauth"
+    "One": "OAuth settings"
   },
   "LoginLog": {
     "One": "Login Log"
@@ -281,7 +281,7 @@
     "One": "Batch Delete"
   },
   "PleaseSelectData": {
-    "One": "Please select data"
+    "One": "Select at least one record."
   },
   "PasswordType": {
     "One": "Password Type"
@@ -293,13 +293,13 @@
     "One": "Fixed Password"
   },
   "FixedPasswordWarning": {
-    "One": "Fixed passwords may be leaked, so please use them with caution and use one-time passwords is recommended"
+    "One": "Use a one-time password for temporary access. Keep permanent passwords private."
   },
   "ExpireTime": {
     "One": "Expire Time"
   },
   "ShareByWebClient": {
-    "One": "Share By Web Client"
+    "One": "Share via web client"
   },
   "Minutes": {
     "One": "{param} Minute",
@@ -328,25 +328,25 @@
     "One": "Error"
   },
   "IDNotExist": {
-    "One": "ID does not exist"
+    "One": "Check the device ID and try again."
   },
   "RemoteDesktopOffline": {
-    "One": "Remote desktop is offline"
+    "One": "The remote device is offline."
   },
   "KeyMismatch": {
-    "One": "Key mismatch"
+    "One": "Server key mismatch"
   },
   "KeyOveruse": {
-    "One": "Key overuse"
+    "One": "Key usage limit reached"
   },
   "Link": {
     "One": "Link"
   },
   "CopySuccess": {
-    "One": "Copy Success"
+    "One": "Copied"
   },
   "CopyFailed": {
-    "One": "Copy Failed"
+    "One": "Copy failed. Copy the text manually."
   },
   "Timeout": {
     "One": "Timeout"
@@ -395,10 +395,10 @@
     "One": "Index Num"
   },
   "ToRemote": {
-    "One": "To Remote"
+    "One": "Send to remote device"
   },
   "ToLocal": {
-    "One": "To Local"
+    "One": "Receive on this device"
   },
   "AddressBookName": {
     "One": "Address Book Name"
@@ -434,16 +434,16 @@
     "One": "Address Book Names"
   },
   "MyAddressBookTips": {
-    "One": "\"My Address Book\" is the default of the system, cannot be modified or deleted"
+    "One": "My Address Book is the default address book. Its name is fixed and it cannot be deleted."
   },
   "LastOnlineIp": {
-    "One": "Last Online Ip"
+    "One": "Last IP address"
   },
   "OldPassword": {
-    "One": "Old Password"
+    "One": "Current password"
   },
   "NewPasswordEqualOldPassword": {
-    "One": "New Password cannot be the same as Old Password"
+    "One": "Choose a different password."
   },
   "NewPassword": {
     "One": "New Password"
@@ -452,13 +452,13 @@
     "One": "Confirm Password"
   },
   "PasswordNotMatchConfirmPassword": {
-    "One": "Password not match Confirm Password"
+    "One": "Passwords do not match."
   },
   "ToLogin": {
-    "One": "To Login"
+    "One": "Sign in"
   },
   "UserToken": {
-    "One": "User Token"
+    "One": "Login tokens"
   },
   "BatchAddToAB": {
     "One": "Batch Add To Address Book"
@@ -476,7 +476,7 @@
     "One": "Second"
   },
   "Captcha": {
-    "One": "Captcha"
+    "One": "Image code"
   },
   "ServerCmd": {
     "One": "Server Cmd"
@@ -494,7 +494,7 @@
     "One": "Not Available"
   },
   "ServerCmdTips": {
-    "One": "This feature is experimental. Please ensure that the API and hbbs and hbbr are on the same loopback address. For more information, please refer to the {wiki}"
+    "One": "This experimental feature requires the API, hbbs and hbbr to share a network namespace. See {wiki}."
   },
   "Refresh": {
     "One": "Refresh"
@@ -503,7 +503,7 @@
     "One": "Save"
   },
   "SendCustom": {
-    "One": "Send Custom"
+    "One": "Send custom command"
   },
   "Send": {
     "One": "Send"
@@ -518,16 +518,16 @@
     "One": "Device Group Manage"
   },
   "Drop file here or click to upload": {
-    "One": "Drop file here or click to upload"
+    "One": "Drop a file here or click to browse."
   },
   "Please upload csv file": {
-    "One": "Please upload csv file"
+    "One": "Choose a CSV file."
   },
   "Columns": {
     "One": "Columns"
   },
   "You can reference export file": {
-    "One": "You can reference export file"
+    "One": "Use an exported CSV file as a template."
   },
   "Remark": {
     "One": "Remark"
@@ -536,13 +536,13 @@
     "One": "Registration submitted"
   },
   "PendingApprovalHelp": {
-    "One": "Wait for administrator approval before signing in to the web portal or RustDesk client."
+    "One": "Once an administrator approves your request, you can sign in on the web and in RustDeskRev."
   },
   "RegistrationApprovalNotice": {
-    "One": "Verify your email before registering. Administrator approval is required before sign-in."
+    "One": "Verify your email and submit your request. You can sign in after approval."
   },
   "RegistrationPasswordLength": {
-    "One": "Use a password of 8–32 characters"
+    "One": "Use 8–32 characters for your password."
   },
   "AllStatuses": {
     "One": "All statuses"
@@ -554,7 +554,7 @@
     "One": "Enabled"
   },
   "AccountDisabled": {
-    "One": "Disabled / rejected"
+    "One": "Disabled or rejected"
   },
   "RegistrationReview": {
     "One": "Registration review"
@@ -566,10 +566,10 @@
     "One": "Reject"
   },
   "ApproveRegistrationConfirm": {
-    "One": "Allow {username} to sign in and use address books?"
+    "One": "Approve registration and activate the account for {username}?"
   },
   "RejectRegistrationConfirm": {
-    "One": "Reject registration for {username}? The account will be disabled."
+    "One": "Reject registration for {username}? The account will remain disabled."
   },
   "EmailCode": {
     "One": "Email verification code"
@@ -578,10 +578,10 @@
     "One": "Send code"
   },
   "EmailCodeRequested": {
-    "One": "If this address is eligible, a code will be sent. Check your inbox and spam folder."
+    "One": "If this email is eligible, a code will arrive shortly. Check your spam folder too."
   },
   "NoEmailBound": {
-    "One": "No email address"
+    "One": "No email linked"
   },
   "EmailVerified": {
     "One": "Verified"
@@ -599,28 +599,28 @@
     "One": "Verify or change email"
   },
   "EmailBindingHelp": {
-    "One": "Enter your current password and verify the target address. Existing accounts can still sign in; only verified email can recover your password."
+    "One": "Enter your current password and the code sent to the new email. You can then use it to reset your password."
   },
   "MailUnavailableHint": {
-    "One": "Email is not configured or is unavailable. Contact an administrator. Existing accounts can still sign in."
+    "One": "Email is temporarily unavailable. Try again later or contact an administrator."
   },
   "CurrentPassword": {
     "One": "Current password"
   },
   "ValidEmailRequired": {
-    "One": "Enter a valid email address"
+    "One": "Enter a valid email address."
   },
   "EmailCodeLength": {
-    "One": "Enter the 8-digit code"
+    "One": "Enter the 8-digit code from your email."
   },
   "EmailBindingSuccess": {
     "One": "Email verified and saved"
   },
   "PasswordResetSuccess": {
-    "One": "Password reset. Please sign in again."
+    "One": "Password reset. Sign in with your new password."
   },
   "PasswordResetHelp": {
-    "One": "Use your verified email to reset your password. All existing sessions will be revoked."
+    "One": "Use your verified email to reset your password. You’ll need to sign in again on all devices."
   },
   "AccountCenter": {
     "One": "Account center"
@@ -632,7 +632,7 @@
     "One": "Server commands are not enabled"
   },
   "ServerCommandsHelp": {
-    "One": "This deployment provides accounts and address books without a connected hbbs / hbbr command interface. Login, address books and remote desktop are unaffected. Commands require a compatible server in the same network namespace as the API."
+    "One": "To send commands, enable the hbbs and hbbr command interfaces and make sure the API can reach both on localhost."
   },
   "AlreadyHaveAccountLogin": {
     "One": "Already have an account? Sign in"
@@ -644,7 +644,7 @@
     "One": "Client downloads and setup"
   },
   "ClientResourcesIntro": {
-    "One": "Download a client for your device, then import the server configuration."
+    "One": "Install RustDeskRev on both devices and import the same route on each."
   },
   "RevDiagnostics": {
     "One": "Diagnostics"
@@ -680,19 +680,19 @@
     "One": "Retry"
   },
   "Diag_error": {
-    "One": "Could not load diagnostics. Check that collection is enabled on the API."
+    "One": "Couldn’t load diagnostics. Retry or check the API diagnostics settings."
   },
   "Diag_noReports": {
     "One": "No session data"
   },
   "Diag_noMatching": {
-    "One": "No matching sessions"
+    "One": "No sessions match these filters."
   },
   "Diag_noData": {
-    "One": "No measurements"
+    "One": "No data yet"
   },
   "Diag_noReportsDetail": {
-    "One": "Only devices that agreed to diagnostics appear here. Check the period, version and platform."
+    "One": "Try a longer date range or select all versions and systems."
   },
   "Diag_attempts": {
     "One": "Attempts"
@@ -710,10 +710,10 @@
     "One": "Direct at last report"
   },
   "Diag_painted": {
-    "One": "First UI frame"
+    "One": "First frame callback"
   },
   "Diag_firstMedian": {
-    "One": "Median first frame"
+    "One": "Median time to first frame"
   },
   "Diag_exAuth": {
     "One": "Excluding authorization"
@@ -728,16 +728,16 @@
     "One": "Host"
   },
   "Diag_perViewer": {
-    "One": "Viewer attempts are deduplicated. Direct rates use successful logins."
+    "One": "Each connection counts once on the controller. Direct rates use sessions with a successful sign-in."
   },
   "Diag_range": {
-    "One": "UTC+8. Session details are retained for 14 days and totals for 90 days."
+    "One": "Times use UTC+8. Session details are kept for 14 days and summaries for 90 days."
   },
   "Diag_trend": {
     "One": "Connection trend"
   },
   "Diag_trendEmpty": {
-    "One": "Host reports only. Viewer success rates are unavailable."
+    "One": "Only host reports are available. Success rates appear once controllers report."
   },
   "Diag_direct": {
     "One": "Direct start"
@@ -749,10 +749,10 @@
     "One": "Other attempts"
   },
   "Diag_timing": {
-    "One": "First-frame timing"
+    "One": "Time to first frame"
   },
   "Diag_timingHelp": {
-    "One": "Approximate percentiles use independent clocks and samples. Do not add them together."
+    "One": "Each stage uses its own samples. Use the total for end-to-end timing."
   },
   "Diag_samples": {
     "One": "Samples"
@@ -809,13 +809,13 @@
     "One": "Encoder backend"
   },
   "Diag_flagsHelp": {
-    "One": "A session can have more than one option enabled."
+    "One": "A session counts once for each option it uses."
   },
   "Diag_hostHelp": {
-    "One": "Only host-side capture and encoding measurements."
+    "One": "Encoding and capture data come from hosts."
   },
   "Diag_misleading": {
-    "One": "Diagnostic reports may be incomplete. Use these numbers as estimates."
+    "One": "Trends reflect devices taking part in Diagnostics and improvements."
   },
   "Diag_hostCount": {
     "One": "Reports"
@@ -863,7 +863,7 @@
     "One": "Requested"
   },
   "Diag_unseen": {
-    "One": "Not observed"
+    "One": "No data"
   },
   "Diag_fallbackCount": {
     "One": "Fallbacks"
@@ -875,10 +875,10 @@
     "One": "Signal requests / replies"
   },
   "Diag_probeCount": {
-    "One": "Probes / matches"
+    "One": "Enhanced probes sent / matched"
   },
   "Diag_probeHelp": {
-    "One": "Counts verified initial MP probes and matching replies only. This is not a packet loss measurement."
+    "One": "These counts cover probes sent during initial connection and verified replies. See packet loss for the session loss rate."
   },
   "Diag_sessions": {
     "One": "Sessions"
@@ -887,10 +887,10 @@
     "One": "Session details"
   },
   "Diag_detailMissing": {
-    "One": "Session unavailable. It may have expired."
+    "One": "This session may have expired. Refresh the session list."
   },
   "Diag_sessionHelp": {
-    "One": "One row per attempt within 14 days. Times reflect the first report on the server."
+    "One": "Each row shows one connection from the past 14 days, dated by the first report received."
   },
   "Diag_firstSeen": {
     "One": "First report"
@@ -914,7 +914,7 @@
     "One": "Load more"
   },
   "Diag_allRoutes": {
-    "One": "All last routes"
+    "One": "All latest routes"
   },
   "Diag_allIssues": {
     "One": "All issue types"
@@ -950,7 +950,7 @@
     "One": "Connection timeline"
   },
   "Diag_clockHelp": {
-    "One": "Times start independently on each endpoint. Authorization includes protocol and user delays. The UI frame callback is not a physical display timestamp."
+    "One": "Each side starts its own clock. Authorization includes processing and waiting for approval. First-frame timing ends at the UI callback."
   },
   "Diag_window": {
     "One": "Last report"
@@ -962,19 +962,19 @@
     "One": "Interval"
   },
   "Diag_missing": {
-    "One": "No report from this endpoint or the record has expired"
+    "One": "No report for this side"
   },
   "Diag_performance": {
     "One": "Performance samples"
   },
   "Diag_performanceHelp": {
-    "One": "FPS and receive rate are sampled averages. Delay and loss are the latest available measurements. Queue shows the observed peak."
+    "One": "Frame and data rates are averages. Latency and packet loss use the latest sample. Queue depth shows the peak."
   },
   "Diag_attempted": {
-    "One": "Offered paths"
+    "One": "Candidate addresses in signaling"
   },
   "Diag_flags": {
-    "One": "Network settings"
+    "One": "Network options"
   },
   "Diag_show": {
     "One": "View"
@@ -1013,7 +1013,7 @@
     "One": "Logged in"
   },
   "Diag_state_frame": {
-    "One": "First frame"
+    "One": "First frame received"
   },
   "Diag_state_sample": {
     "One": "Sampling"
@@ -1097,19 +1097,19 @@
     "One": "First probe"
   },
   "Diag_stage_replied": {
-    "One": "Matched probe"
+    "One": "Probe reply verified"
   },
   "Diag_stage_signal": {
     "One": "Signal response"
   },
   "Diag_stage_transport": {
-    "One": "Transport ready"
+    "One": "Transport connected"
   },
   "Diag_stage_secure": {
     "One": "Secure handshake"
   },
   "Diag_stage_challenge": {
-    "One": "Authorization challenge"
+    "One": "Authorization request"
   },
   "Diag_stage_credentials": {
     "One": "Login request"
@@ -1127,7 +1127,7 @@
     "One": "Encoded"
   },
   "Diag_stage_receive": {
-    "One": "Login to video"
+    "One": "Sign-in to first frame received"
   },
   "Diag_stage_received": {
     "One": "Video received"
@@ -1166,7 +1166,7 @@
     "One": "Excluding authorization"
   },
   "ManageClientResources": {
-    "One": "Client download settings"
+    "One": "Manage downloads and setup"
   },
   "ClientDownloads": {
     "One": "Client downloads"
@@ -1178,31 +1178,31 @@
     "One": "Coming soon"
   },
   "ClientVersionUnspecified": {
-    "One": "Choose a package for your device"
+    "One": "Choose by system and architecture"
   },
   "DownloadsNotConfigured": {
-    "One": "Client downloads have not been configured yet."
+    "One": "Ask your administrator for a download link."
   },
   "QuickServerImport": {
-    "One": "Quick server setup"
+    "One": "Import server settings"
   },
   "QuickServerImportHelp": {
-    "One": "Copy the code, then open RustDesk Settings → Network, unlock, select Import Server Config, and apply."
+    "One": "Copy the code. In RustDeskRev, go to Settings → Network, unlock the settings, select Import server configuration, then apply."
   },
   "CopyServerImportCode": {
     "One": "Copy import code"
   },
   "ServerImportCode": {
-    "One": "Server configuration import code"
+    "One": "Server import code"
   },
   "ImportCodeNotConfigured": {
-    "One": "The administrator has not provided an import code yet."
+    "One": "Ask your administrator for the import code."
   },
   "ClientResourcesLoadFailed": {
-    "One": "Could not load client resources. Please retry."
+    "One": "Couldn’t load downloads and settings. Try again."
   },
   "DownloadSettingsHelp": {
-    "One": "Use an HTTP / HTTPS URL or a path on this site, such as /downloads/rustdesk.exe. Empty links show Coming soon; disable visibility to hide an entry."
+    "One": "Use an HTTP or HTTPS link or a site path such as /downloads/client.exe. A blank link shows as unavailable. Turn off visibility to hide the entry."
   },
   "AddDownload": {
     "One": "Add download"
@@ -1226,31 +1226,31 @@
     "One": "Download URL"
   },
   "DownloadURLInvalid": {
-    "One": "Enter an HTTP / HTTPS URL or a site path starting with a single /."
+    "One": "Enter an HTTP or HTTPS URL or a site path starting with a single slash."
   },
   "ImportCodeSettingsHelp": {
-    "One": "In a configured RustDesk client, open Settings → Network → Export Server Config, then paste the copied content below. Saving makes it available to users; leave it empty to disable copying. This does not change the running ID, relay or API service settings."
+    "One": "In a configured client, go to Settings → Network and export the server configuration. Paste the code below and save to share it with users. Clear the code to disable that option."
   },
   "ImportCodePlaceholder": {
-    "One": "Paste the server configuration exported by the client"
+    "One": "Paste the exported configuration code"
   },
   "UnsavedClientResources": {
     "One": "Unsaved changes"
   },
   "ClientResourcesSavedHint": {
-    "One": "Users can reopen or refresh the page to get the latest saved settings."
+    "One": "Users will see your changes when they refresh the page."
   },
   "SaveClientResources": {
     "One": "Save settings"
   },
   "ClientResourcesSaved": {
-    "One": "Client download and import settings saved"
+    "One": "Downloads and settings saved"
   },
   "ViewUserinfo": {
-    "One": "View user page"
+    "One": "View user overview"
   },
   "DiscardClientResources": {
-    "One": "Leave this page and discard your unsaved changes?"
+    "One": "Discard your unsaved changes and leave?"
   },
   "DiscardChanges": {
     "One": "Discard changes"
@@ -1271,7 +1271,7 @@
     "One": "Loading…"
   },
   "RegistrationCaptchaHint": {
-    "One": "Required to send an email code. Once received, use the email code to register."
+    "One": "Enter the image code to request an email code."
   },
   "IdentityChecking": {
     "One": "Checking…"
@@ -1280,145 +1280,145 @@
     "One": "Available"
   },
   "IdentityCheckFailed": {
-    "One": "Unable to check. Please try again."
+    "One": "Couldn’t check availability. Try again."
   },
   "RegistrationUsernameUsed": {
-    "One": "This username is already in use. Choose another or sign in."
+    "One": "Username taken. Try another or sign in."
   },
   "RegistrationEmailUsed": {
-    "One": "This email is already in use. Choose another or sign in."
+    "One": "Email already in use. Try another or sign in."
   },
   "RegistrationUsernameLength": {
     "One": "Use 2–32 characters for your username."
   },
   "SetupDownload": {
-    "One": "1. Download the client"
+    "One": "1. Download and install the client"
   },
   "BackupServerImport": {
-    "One": "Backup server configuration"
+    "One": "Backup route (optional)"
   },
   "BackupServerImportHelp": {
-    "One": "If the primary route is unavailable, you can import this configuration on both devices. This route does not support IPv6."
+    "One": "If the main route is unavailable, import this configuration on both devices. The backup route uses IPv4 only."
   },
   "SetupImport": {
-    "One": "Import server settings"
+    "One": "Import the main route"
   },
   "SetupVerify": {
-    "One": "Verify your connection"
+    "One": "Test the connection"
   },
   "AccountPasswordBoundary": {
-    "One": "Your account password signs in to this platform. The remote computer has a separate access password; signing in does not grant remote control."
+    "One": "Use your account password to sign in to RustDeskRev. To connect, enter the remote device’s password or ask the other person to accept."
   },
   "ConnectionScenario": {
     "One": "Connection scenario"
   },
   "OwnComputer": {
-    "One": "My unattended computer"
+    "One": "Access my computer"
   },
   "HelpSomeone": {
-    "One": "Help someone temporarily"
+    "One": "Help someone"
   },
   "UnattendedService": {
-    "One": "Install RustDesk on the remote computer and enable its system service/startup option. On macOS, grant screen recording and accessibility permissions."
+    "One": "Enable the RustDeskRev service and start it at boot. On macOS, grant Screen Recording and Accessibility permissions."
   },
   "UnattendedPassword": {
-    "One": "Set a strong permanent remote password and enable two-factor authentication where supported. Keep access credentials private."
+    "One": "Set a strong, unique permanent password for remote access. Enable two-factor authentication if available."
   },
   "UnattendedVerify": {
-    "One": "Connect from another device, then test locked screen, restart before login and a short network outage. Record which conditions pass."
+    "One": "Connect from another device. Test reconnecting after locking the screen, restarting or restoring network access."
   },
   "HelpInstall": {
-    "One": "Both people should use the same server configuration. Open RustDesk on the computer receiving help."
+    "One": "Ask the other person to open RustDeskRev and check that both devices use the same route."
   },
   "HelpCode": {
-    "One": "Share the device ID and temporary password only with the person you trust, or approve the request locally."
+    "One": "Ask for the device ID and have the other person approve the request. Share temporary passwords only with someone you trust."
   },
   "HelpFinish": {
-    "One": "End the session after support. Refresh the temporary password and remove any permanent access you no longer need."
+    "One": "Disconnect when finished. Ask the other person to refresh the temporary password and remove any unneeded permanent access."
   },
   "EndpointVerificationBoundary": {
-    "One": "This page checks account-service settings. Only a real connection can verify that the remote computer is accessible."
+    "One": "When both devices show Ready, enter the remote ID on the controlling device and select Connect."
   },
   "CheckAccountService": {
     "One": "Check service and configuration"
   },
   "ExportDiagnostics": {
-    "One": "Export diagnostic report"
+    "One": "Export check results"
   },
   "DiagnosticId": {
-    "One": "Diagnostic reference"
+    "One": "Check ID"
   },
   "ServiceCheckFailed": {
-    "One": "The service check failed. Check your network and login session, then retry."
+    "One": "Check your network and sign-in status, then try again."
   },
   "CheckPassed": {
-    "One": "Available / configured"
+    "One": "Passed"
   },
   "CheckNeedsAttention": {
     "One": "Needs attention"
   },
   "AccountService": {
-    "One": "Account service response"
+    "One": "Account service"
   },
   "AccountDatabase": {
-    "One": "Account database connection"
+    "One": "Database connection"
   },
   "ResourceSettings": {
-    "One": "Resource settings readable"
+    "One": "Client settings"
   },
   "IdServerSettings": {
-    "One": "ID server address configured"
+    "One": "ID server address"
   },
   "PublicKeyFormat": {
     "One": "Public key format"
   },
   "TelemetryMayReport": {
-    "One": "Device reports are enabled; this does not prove any device is online."
+    "One": "Device status sync is on"
   },
   "TelemetryUnavailable": {
-    "One": "Live device status is unavailable in account-only mode."
+    "One": "Status sync is off"
   },
   "IssueConfiguration": {
     "One": "Server or public key mismatch"
   },
   "IssueConfigurationHelp": {
-    "One": "Import the current configuration on both devices. Ask the administrator to confirm the ID server address and public key; a well-formed key can still be the wrong key."
+    "One": "Import the same route on both devices. If the problem persists, ask an administrator to check the ID server address and public key."
   },
   "IssueOffline": {
-    "One": "Device offline or no ID"
+    "One": "Device offline or missing an ID"
   },
   "IssueOfflineHelp": {
-    "One": "Confirm the computer has power and network access and RustDesk is running. Check sleep settings, startup service and firewall rules."
+    "One": "Check the network and make sure RustDeskRev is running. For frequent disconnects, check sleep, startup and firewall settings."
   },
   "IssueAccount": {
-    "One": "Account pending or login rejected"
+    "One": "Approval pending or sign-in failed"
   },
   "IssueAccountHelp": {
-    "One": "Pending accounts need administrator approval. After too many failed passwords, wait for the limit to expire; changing the remote password does not change your account password."
+    "One": "Wait for account approval after registration. Use your account password to sign in. After too many attempts, try again later."
   },
   "IssueRelay": {
     "One": "Direct connection or relay fails"
   },
   "IssueRelayHelp": {
-    "One": "Try from another network. Ask the administrator to inspect relay health, capacity and maintenance state. Switching relays may require a new connection."
+    "One": "Try another network and reconnect. If several devices are affected, ask an administrator to check the relay service and bandwidth."
   },
   "IssuePermissions": {
     "One": "Black screen or cannot control"
   },
   "IssuePermissionsHelp": {
-    "One": "Check screen recording/accessibility permissions, system service and display configuration on the remote computer. Test administrator prompts separately."
+    "One": "Check screen capture and accessibility permissions on the remote device. Make sure the service is running and a display is enabled."
   },
   "IssueWake": {
-    "One": "Wake a powered-off computer"
+    "One": "How do I wake a computer remotely?"
   },
   "IssueWakeHelp": {
-    "One": "Wake-on-LAN requires supported hardware, network configuration and usually an online helper on the same LAN. It cannot recover a power or Internet outage by itself."
+    "One": "Keep the computer powered and connected to the network. Enable Wake-on-LAN in the firmware and network adapter settings. You’ll usually need an online device on the same LAN."
   },
   "DiagnosticsPrivacy": {
-    "One": "Reports include check results and timestamps only, without passwords, tokens, device IDs or server addresses. The reference identifies the exported check, not a remote session log."
+    "One": "The report contains only the check ID, time and results."
   },
   "DeviceOverview": {
-    "One": "My devices and shared access"
+    "One": "Devices"
   },
   "SharedWithMe": {
     "One": "Shared with me"
@@ -1427,25 +1427,25 @@
     "One": "Search device ID or name"
   },
   "DeviceLoadFailed": {
-    "One": "Unable to load devices. Retry the search."
+    "One": "Couldn’t load devices. Try again."
   },
   "DeviceStateBoundary": {
-    "One": "Last seen is a device report, not proof that a remote connection will succeed. Shared entries may have no device reports."
+    "One": "Devices that checked in within the last minute appear online. Last seen is available after the first check-in."
   },
   "NoAccessibleDevices": {
-    "One": "No devices in this view. Add devices in the client address book or ask the owner to share a collection."
+    "One": "Add a device to your address book in the client or ask someone to share an address book with you."
   },
   "DeviceOwner": {
     "One": "Owner"
   },
   "StatusUnknown": {
-    "One": "Not observed"
+    "One": "No status yet"
   },
   "ShareRevocationBoundary": {
-    "One": "Sharing permissions apply to the address book. Expiry or removal does not invalidate known remote passwords or terminate active sessions. Rotate the device password and end sessions on the remote computer when revoking access."
+    "One": "When sharing ends, access to the address book ends. To stop remote access too, end active sessions and change the remote password on the host."
   },
   "ShareRevokeConfirm": {
-    "One": "Remove this address-book grant? Also rotate the remote password and end active sessions if remote access must be revoked."
+    "One": "Revoke access to this address book? To stop remote access too, end active sessions and change the remote password on the host."
   },
   "ShareExpires": {
     "One": "Access expires"
@@ -1457,7 +1457,7 @@
     "One": "{count} selected"
   },
   "SelectRowsHint": {
-    "One": "Select rows for batch actions"
+    "One": "Select multiple rows for bulk actions."
   },
   "ColumnSettings": {
     "One": "Column settings"
@@ -1493,7 +1493,7 @@
     "One": "Profile"
   },
   "ChangePasswordHelp": {
-    "One": "Use a strong password that you do not use elsewhere."
+    "One": "Choose a strong, unique password for this account."
   },
   "LinkedAccounts": {
     "One": "Linked accounts"
@@ -1502,7 +1502,7 @@
     "One": "Welcome back, {name}"
   },
   "OverviewIntro": {
-    "One": "Your devices, shared access and client downloads at a glance."
+    "One": "Check device status or set up remote access on a new device."
   },
   "MyDevicesCount": {
     "One": "My devices"
@@ -1511,22 +1511,22 @@
     "One": "Online now"
   },
   "OnlineNowHint": {
-    "One": "Reported in the last minute"
+    "One": "Seen in the last minute"
   },
   "ConnectDevice": {
     "One": "Connect to a device"
   },
   "ConnectDeviceHelp": {
-    "One": "Find a device and open it in the desktop client."
+    "One": "Choose a device to open in the client"
   },
   "GetClient": {
     "One": "Get the client"
   },
   "DownloadClientHelp": {
-    "One": "Downloads and the server import code for new computers."
+    "One": "Get installers and server settings"
   },
   "AccountSettingsHelp": {
-    "One": "Email, password and linked accounts."
+    "One": "Manage email, password and linked accounts"
   },
   "Online": {
     "One": "Online"
@@ -1547,7 +1547,7 @@
     "One": "Page not found"
   },
   "PageNotFoundHelp": {
-    "One": "The link may be outdated, or you may not have access to this page."
+    "One": "Check the link or return to the overview."
   },
   "BackToHome": {
     "One": "Back to overview"
@@ -1575,5 +1575,50 @@
   },
   "ExpandSidebar": {
     "One": "Expand sidebar"
+  },
+  "AddressBookCollection": {
+    "One": "Address books"
+  },
+  "or login in with": {
+    "One": "Other sign-in options"
+  },
+  "Optional, default is": {
+    "One": "Optional, defaults to"
+  },
+  "Check your IdP docs, without": {
+    "One": "Enter the issuer URL without the trailing"
+  },
+  "For OIDC login without a password, enter any 4-20 letters": {
+    "One": "For a passwordless OIDC account, enter any 4–20 characters."
+  },
+  "Email": {
+    "One": "Email"
+  },
+  "MyPeer": {
+    "One": "My devices"
+  },
+  "View": {
+    "One": "View"
+  },
+  "Information": {
+    "One": "Information"
+  },
+  "Import": {
+    "One": "Import"
+  },
+  "Connect": {
+    "One": "Connect"
+  },
+  "RequestFailed": {
+    "One": "Request failed. Try again later."
+  },
+  "NetworkError": {
+    "One": "Check your network connection and try again."
+  },
+  "RequestTimeout": {
+    "One": "Request timed out. Try again."
+  },
+  "SignInAgain": {
+    "One": "Your session has expired. Sign in again."
   }
 }

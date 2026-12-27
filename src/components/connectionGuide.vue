@@ -10,6 +10,7 @@
       <li>{{ T('UnattendedService') }}</li><li>{{ T('UnattendedPassword') }}</li><li>{{ T('UnattendedVerify') }}</li>
     </ol>
     <ol v-else><li>{{ T('HelpInstall') }}</li><li>{{ T('HelpCode') }}</li><li>{{ T('HelpFinish') }}</li></ol>
+    <p>{{ T('EndpointVerificationBoundary') }}</p>
     <div class="actions">
       <el-button :loading="checking" @click="check">{{ T('CheckAccountService') }}</el-button>
       <el-button :disabled="!report" @click="downloadReport">{{ T('ExportDiagnostics') }}</el-button>
@@ -21,11 +22,11 @@
         <li v-for="[key, label] in checks" :key="key">{{ T(label) }}: {{ T(report[key] ? 'CheckPassed' : 'CheckNeedsAttention') }}</li>
         <li>{{ T(report.device_telemetry ? 'TelemetryMayReport' : 'TelemetryUnavailable') }}</li>
       </ul>
+      <p class="fine-print">{{ T('DiagnosticsPrivacy') }}</p>
     </template>
     <el-collapse>
       <el-collapse-item v-for="issue in issues" :key="issue" :title="T(issue)"><p>{{ T(issue + 'Help') }}</p></el-collapse-item>
     </el-collapse>
-    <p class="fine-print">{{ T('EndpointVerificationBoundary') }} {{ T('DiagnosticsPrivacy') }}</p>
   </section>
 </template>
 <script setup>

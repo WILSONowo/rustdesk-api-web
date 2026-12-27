@@ -1,4 +1,5 @@
 import axios from 'axios'
+import { T } from '@/utils/i18n'
 import { ElMessage } from 'element-plus'
 import { getToken, removeToken } from '@/utils/auth'
 import { useUserStore } from '@/store/user'
@@ -64,7 +65,7 @@ service.interceptors.response.use(
     // if the custom code is not 20000, it is judged as an error.
     if (res.code !== 0) {
       ElMessage({
-        message: res.message || 'error',
+        message: res.message || T(res.code === 403 ? 'SignInAgain' : 'RequestFailed'),
         type: 'error',
         duration: 5 * 1000,
       })
@@ -79,12 +80,11 @@ service.interceptors.response.use(
     }
   },
   error => {
-    if (error.code === 'ECONNABORTED'
-      && error.message.indexOf('timeout') > -1) {
-      error.message = 'Connection Time Out!'
-    }
+    const timeout = ['ECONNABORTED', 'ETIMEDOUT'].includes(error.code)
+    const fallback = timeout ? 'RequestTimeout' : error.response ? 'RequestFailed' : 'NetworkError'
+    const detail = error.response?.data?.message
     ElMessage({
-      message: error.message,
+      message: typeof detail === 'string' && detail.trim() ? detail : T(fallback),
       type: 'error',
       duration: 5 * 1000,
     })
