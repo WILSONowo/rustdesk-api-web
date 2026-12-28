@@ -941,7 +941,7 @@
     "One": "Output"
   },
   "Diag_timingNote": {
-    "One": "Peak times per window. Work may include initialization and conversion. Static scenes also extend submission gaps."
+    "One": "Peaks are independent within each window. Work excludes separately measured pixel conversions. Static scenes also extend submission gaps."
   },
   "Diag_noApplied": {
     "One": "No live adjustment"
