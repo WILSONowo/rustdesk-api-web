@@ -889,6 +889,63 @@
   "Diag_encodeTail": {
     "One": "Encode P50/95/99 (ms)"
   },
+  "Diag_quic_answer_ms": {
+    "One": "QUIC answer"
+  },
+  "Diag_authenticated_ms": {
+    "One": "Media authentication"
+  },
+  "Diag_prepared_ms": {
+    "One": "Media preparation"
+  },
+  "Diag_ready_ms": {
+    "One": "Media ready"
+  },
+  "Diag_init_ms": {
+    "One": "Init (ms)"
+  },
+  "Diag_work_ms": {
+    "One": "Work (ms)"
+  },
+  "Diag_convert_ms": {
+    "One": "Convert (ms)"
+  },
+  "Diag_callback_ms": {
+    "One": "Callback (ms)"
+  },
+  "Diag_submit_gap_ms": {
+    "One": "Submission gap (ms)"
+  },
+  "Diag_late": {
+    "One": "Work ≥100 ms"
+  },
+  "Diag_failures": {
+    "One": "Failures"
+  },
+  "Diag_mixedMode": {
+    "One": "Mode changed"
+  },
+  "Diag_out_pixels": {
+    "One": "Pixels"
+  },
+  "Diag_out_texture": {
+    "One": "Texture"
+  },
+  "Diag_out_mixed": {
+    "One": "Mixed"
+  },
+  "Diag_out_unknown": {
+    "One": "No sample"
+  },
+  "Diag_outputKind": {
+    "One": "Output"
+  },
+  "Diag_timingNote": {
+    "One": "Peak times per window. Work may include initialization and conversion. Static scenes also extend submission gaps."
+  },
+  "Diag_noApplied": {
+    "One": "No live adjustment"
+  },
   "Diag_play_wait_ms": {
     "One": "Peak queue (ms)"
   },

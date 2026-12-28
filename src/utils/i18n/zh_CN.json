@@ -905,6 +905,63 @@
   "Diag_encodeTail": {
     "One": "编码 P50/95/99 (ms)"
   },
+  "Diag_quic_answer_ms": {
+    "One": "QUIC 应答"
+  },
+  "Diag_authenticated_ms": {
+    "One": "媒体认证"
+  },
+  "Diag_prepared_ms": {
+    "One": "媒体准备"
+  },
+  "Diag_ready_ms": {
+    "One": "媒体就绪"
+  },
+  "Diag_init_ms": {
+    "One": "初始化 (ms)"
+  },
+  "Diag_work_ms": {
+    "One": "处理 (ms)"
+  },
+  "Diag_convert_ms": {
+    "One": "转换 (ms)"
+  },
+  "Diag_callback_ms": {
+    "One": "回调 (ms)"
+  },
+  "Diag_submit_gap_ms": {
+    "One": "提交间隔 (ms)"
+  },
+  "Diag_late": {
+    "One": "处理 ≥100 ms"
+  },
+  "Diag_failures": {
+    "One": "处理失败"
+  },
+  "Diag_mixedMode": {
+    "One": "模式切换"
+  },
+  "Diag_out_pixels": {
+    "One": "像素"
+  },
+  "Diag_out_texture": {
+    "One": "纹理"
+  },
+  "Diag_out_mixed": {
+    "One": "混合"
+  },
+  "Diag_out_unknown": {
+    "One": "未采样"
+  },
+  "Diag_outputKind": {
+    "One": "输出"
+  },
+  "Diag_timingNote": {
+    "One": "各阶段显示窗口峰值，处理时间可能包含初始化和转换。静止画面也会拉长提交间隔。"
+  },
+  "Diag_noApplied": {
+    "One": "未热调"
+  },
   "Diag_play_wait_ms": {
     "One": "排队峰值 (ms)"
   },
