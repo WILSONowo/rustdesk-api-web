@@ -763,6 +763,63 @@
   "Diag_stage": {
     "One": "Stage"
   },
+  "Diag_qualityWindows": {
+    "One": "Connection quality history"
+  },
+  "Diag_access": {
+    "One": "Entry"
+  },
+  "Diag_address": {
+    "One": "Address"
+  },
+  "Diag_attemptLogin": {
+    "One": "Login requests"
+  },
+  "Diag_prompt": {
+    "One": "First password prompt"
+  },
+  "Diag_lastRequest": {
+    "One": "Last login request"
+  },
+  "Diag_relayWait": {
+    "One": "Relay ready to selection"
+  },
+  "Diag_physical": {
+    "One": "Physical path verified"
+  },
+  "Diag_observed": {
+    "One": "Observed"
+  },
+  "Diag_splitEnd": {
+    "One": "Last split exit"
+  },
+  "Diag_target": {
+    "One": "Requested FPS"
+  },
+  "Diag_ceiling": {
+    "One": "FPS limit"
+  },
+  "Diag_capacity": {
+    "One": "Capacity"
+  },
+  "Diag_viewers": {
+    "One": "Viewers"
+  },
+  "Diag_maxGap": {
+    "One": "Max receive gap"
+  },
+  "Diag_longGap": {
+    "One": "Long gaps"
+  },
+  "Diag_wasActive": {
+    "One": "Previously active"
+  },
+  "Diag_splitEnded": {
+    "One": "Ended"
+  },
+  "Diag_sampleNote": {
+    "One": "Latest 360 windows, newest first. Sampled decoder callbacks. RTT and frame gaps in ms. Gaps ≥250 ms may include idle scenes. Bitrate in kb/s."
+  },
   "Diag_afterLogin": {
     "One": "Login to frame"
   },
