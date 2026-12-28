@@ -877,6 +877,21 @@
   "Diag_hostCount": {
     "One": "Reports"
   },
+  "Diag_frameSamples": {
+    "One": "Samples"
+  },
+  "Diag_pipelineChanges": {
+    "One": "In-window changes"
+  },
+  "Diag_grabTime": {
+    "One": "Avg capture (ms)"
+  },
+  "Diag_convertTime": {
+    "One": "Avg conversion (ms)"
+  },
+  "Diag_encodeTime": {
+    "One": "Avg encode (ms)"
+  },
   "Diag_encodeAvg": {
     "One": "Capture start to encode"
   },

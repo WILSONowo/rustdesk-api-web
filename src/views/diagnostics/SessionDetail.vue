@@ -72,6 +72,15 @@
                       <td v-for="key in ['target','ceiling','capacity','viewers','fps','rtt','queue','max_gap','stalls','kbps']" :key="key">{{ num(w[key]) }}</td>
                     </tr></tbody>
                   </table>
+                  <table v-if="r.detail.windows.some(w => w.pipeline)">
+                    <thead><tr><th v-for="key in ['elapsed','axis_capture','axis_acceleration','frameSamples','pipelineChanges','grabTime','convertTime','encodeTime']" :key="key">{{ t(key) }}</th></tr></thead>
+                    <tbody><tr v-for="w in r.detail.windows.filter(w => w.pipeline)" :key="w.ms">
+                      <td>{{ seconds(w.ms) }}</td><td>{{ groupLabel('capture', w.pipeline.method) }}</td>
+                      <td>{{ groupLabel('acceleration', w.pipeline.accel) }}</td>
+                      <td>{{ w.pipeline.frames }}</td><td>{{ w.pipeline.changes }}</td>
+                      <td v-for="key in ['grab_us','convert_us','encode_us']" :key="key">{{ (w.pipeline[key] / 1000).toFixed(2) }}</td>
+                    </tr></tbody>
+                  </table>
                 </div>
               </section>
               <h3>{{ t('performance') }}</h3>

@@ -893,6 +893,21 @@
   "Diag_hostCount": {
     "One": "报告数"
   },
+  "Diag_frameSamples": {
+    "One": "采样帧"
+  },
+  "Diag_pipelineChanges": {
+    "One": "窗口内切换"
+  },
+  "Diag_grabTime": {
+    "One": "平均采集 (ms)"
+  },
+  "Diag_convertTime": {
+    "One": "平均转换 (ms)"
+  },
+  "Diag_encodeTime": {
+    "One": "平均编码 (ms)"
+  },
   "Diag_encodeAvg": {
     "One": "采集启动至编码"
   },
