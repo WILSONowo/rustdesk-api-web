@@ -779,6 +779,63 @@
   "Diag_stage": {
     "One": "阶段"
   },
+  "Diag_qualityWindows": {
+    "One": "分段连接质量"
+  },
+  "Diag_access": {
+    "One": "连接入口"
+  },
+  "Diag_address": {
+    "One": "指定地址"
+  },
+  "Diag_attemptLogin": {
+    "One": "登录请求次数"
+  },
+  "Diag_prompt": {
+    "One": "首次密码提示"
+  },
+  "Diag_lastRequest": {
+    "One": "最后登录请求"
+  },
+  "Diag_relayWait": {
+    "One": "中继就绪至选定"
+  },
+  "Diag_physical": {
+    "One": "物理出口验证"
+  },
+  "Diag_observed": {
+    "One": "已观测"
+  },
+  "Diag_splitEnd": {
+    "One": "最近分流退出"
+  },
+  "Diag_target": {
+    "One": "目标 FPS"
+  },
+  "Diag_ceiling": {
+    "One": "生效上限"
+  },
+  "Diag_capacity": {
+    "One": "处理能力"
+  },
+  "Diag_viewers": {
+    "One": "观看数"
+  },
+  "Diag_maxGap": {
+    "One": "最大收帧间隔"
+  },
+  "Diag_longGap": {
+    "One": "长间隔次数"
+  },
+  "Diag_wasActive": {
+    "One": "曾建立"
+  },
+  "Diag_splitEnded": {
+    "One": "已退出"
+  },
+  "Diag_sampleNote": {
+    "One": "最近 360 个窗口，按时间倒序。帧率为解码回调抽样。收帧间隔与往返时间单位为毫秒，长间隔从 250 毫秒起算，可能包含静止画面。码率单位为 kb/s。"
+  },
   "Diag_afterLogin": {
     "One": "登录至首帧"
   },

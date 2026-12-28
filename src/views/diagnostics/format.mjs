@@ -1,7 +1,7 @@
 // Presentation only. Keep missing measurements distinct from a real zero.
 export const empty = '—'
 export const routeKeys = {
-  tcp4: 'TCP / IPv4', udp4: 'KCP / IPv4', udp6: 'KCP / IPv6',
+  tcp: 'TCP', tcp6: 'TCP / IPv6', tcp4: 'TCP / IPv4', udp4: 'KCP / IPv4', udp6: 'KCP / IPv6',
   quic4: 'QUIC / IPv4', quic6: 'QUIC / IPv6',
   webrtc4: 'WebRTC / IPv4', webrtc6: 'WebRTC / IPv6',
   ws: 'WebSocket', relay: 'Relay', quic_relay: 'QUIC Relay', tls_relay: 'TLS Relay',
@@ -16,7 +16,7 @@ export const hostAxes = new Set(['capture', 'encoder', 'acceleration'])
 export const stages = ['observed4', 'observed6', 'offer', 'signal', 'probed', 'replied', 'transport',
   'secure', 'challenge', 'credentials', 'login', 'requested', 'split', 'capture', 'encoded',
   'received', 'decoded', 'submitted', 'painted']
-export const direct = key => /^(tcp4|quic[46]|udp[46]|webrtc[46])$/.test(key)
+export const direct = key => /^(tcp[46]?|quic[46]|udp[46]|webrtc[46])$/.test(key)
 export const num = (value, suffix = '', precision = 0) => Number.isFinite(value)
   ? value.toLocaleString('en-US', { maximumFractionDigits: precision }) + suffix : empty
 export const avg = stat => stat?.count > 0 ? stat.sum / stat.count : null

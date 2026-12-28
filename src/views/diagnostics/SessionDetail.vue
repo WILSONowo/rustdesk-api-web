@@ -51,6 +51,29 @@
                 <dt>{{ t('signalCount') }}</dt><dd>{{ num(r.offers) }} / {{ num(r.responses) }}</dd>
                 <dt>{{ t('probeCount') }}</dt><dd>{{ num(r.probes) }} / {{ num(r.replies) }}</dd>
               </dl>
+              <section v-if="r.schema === 2 && r.detail">
+                <h3>{{ t('qualityWindows') }}</h3>
+                <dl>
+                  <template v-if="role === 'viewer'">
+                    <dt>{{ t('access') }}</dt><dd>{{ r.detail.manual ? t('address') : 'ID' }}</dd>
+                    <dt>{{ t('attemptLogin') }}</dt><dd>{{ num(r.detail.requests) }}</dd>
+                    <dt>{{ t('prompt') }}</dt><dd>{{ ms(r.detail.prompt) }}</dd>
+                    <dt>{{ t('lastRequest') }}</dt><dd>{{ ms(r.detail.last_request) }}</dd>
+                    <dt>{{ t('relayWait') }}</dt><dd>{{ ms(duration(r.detail.selected,r.detail.ready)) }}</dd>
+                  </template>
+                  <dt>{{ t('physical') }}</dt><dd>{{ r.detail.physical ? t('observed') : empty }}</dd>
+                  <dt>{{ t('splitEnd') }}</dt><dd>{{ ms(r.detail.split_end) }}</dd>
+                </dl>
+                <p class="muted">{{ t('sampleNote') }}</p>
+                <div v-if="r.detail.windows.length" class="quality-history">
+                  <table><thead><tr><th v-for="key in ['elapsed','route','target','ceiling','capacity','viewers','fps','rtt','queue','maxGap','longGap','bitrate']" :key="key">{{ t(key) }}</th></tr></thead>
+                    <tbody><tr v-for="w in r.detail.windows" :key="w.ms">
+                      <td>{{ seconds(w.ms) }}</td><td>{{ pathLabel(w.path) }}{{ w.split ? ' + ' + t('active') : '' }}</td>
+                      <td v-for="key in ['target','ceiling','capacity','viewers','fps','rtt','queue','max_gap','stalls','kbps']" :key="key">{{ num(w[key]) }}</td>
+                    </tr></tbody>
+                  </table>
+                </div>
+              </section>
               <h3>{{ t('performance') }}</h3>
               <dl>
                 <dt>{{ t('axis_codec') }}</dt><dd>{{ groupLabel('codec', r.codec) }}</dd>
@@ -88,7 +111,8 @@
 <script setup>
 import { computed, ref, watch } from 'vue'
 import { getSession } from '@/api/diagnostics'
-import { t, groupLabel, pathLabel, stateLabel } from './labels'
+import { t, groupLabel, pathLabel as label, stateLabel } from './labels'
+const pathLabel = key => key === 'tcp4' && pair.value?.viewer?.report?.schema !== 2 ? 'TCP' : label(key)
 import { empty, featureOn, flags, timeline, duration, osNames, ms, num, seconds, loss, clock } from './format.mjs'
 
 const props = defineProps({ trace: { type: String, required: true } })
@@ -103,7 +127,7 @@ const paths = bits => ['TCP', 'UDP', 'IPv6', 'WebRTC', 'QUIC / IPv6']
   .filter((_, i) => bits & (1 << i)).join(' · ') || empty
 function splitState(r) {
   if (r.split_active) return t('active')
-  if (r.stages.split != null) return t('dropped')
+  if (r.stages.split != null) return t(r.detail?.split_end == null ? 'wasActive' : 'splitEnded')
   return t(r.stages.requested != null ? 'requested' : 'unseen')
 }
 let pending = 0
@@ -171,4 +195,11 @@ ol {
   .sides { grid-template-columns: minmax(0,1fr); }
   section { padding: 12px; }
 }
+</style>
+
+<style scoped>
+.quality-history { overflow:auto; max-height:18rem; margin-bottom:1rem; }
+.quality-history table { white-space:nowrap; font-variant-numeric:tabular-nums; width:100%; }
+.quality-history th,.quality-history td { padding:5px 9px; text-align:right; border-bottom:1px solid var(--el-border-color-lighter); }
+.quality-history th { position:sticky; top:0; background:var(--el-bg-color); }
 </style>
