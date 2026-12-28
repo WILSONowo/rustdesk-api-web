@@ -160,7 +160,7 @@ const props = defineProps({ trace: { type: String, required: true } })
 const visible = defineModel({ type: Boolean, required: true })
 const pair = ref(null)
 const failed = ref(false)
-const playbackKeys = ['received', 'decoded', 'submitted', 'skipped']
+const playbackKeys = ['received', 'decoded', 'submitted', 'skipped', 'wait_ms', 'decode_ms', 'media_rtt']
 const gameKeys = ['target', 'budget', 'applied', 'output', 'received', 'decoded', 'submitted', 'presented', 'gap', 'queue', 'write', 'skipped', 'peak_bytes', 'key_bytes']
 const milestones = new Set(['transport', 'login', 'encoded', 'painted'])
 const lines = computed(() => Object.fromEntries(['viewer', 'host'].map(role => [

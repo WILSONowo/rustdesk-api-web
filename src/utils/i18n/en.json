@@ -889,6 +889,27 @@
   "Diag_encodeTail": {
     "One": "Encode P50/95/99 (ms)"
   },
+  "Diag_play_wait_ms": {
+    "One": "Peak queue (ms)"
+  },
+  "Diag_play_decode_ms": {
+    "One": "Peak decode (ms)"
+  },
+  "Diag_play_media_rtt": {
+    "One": "Video RTT (ms)"
+  },
+  "Diag_mode_paced_hw": {
+    "One": "Hardware pacing"
+  },
+  "Diag_mode_paced_sw": {
+    "One": "Software pacing"
+  },
+  "Diag_mode_resolution": {
+    "One": "Resolution limit"
+  },
+  "Diag_mode_limit": {
+    "One": "Bitrate cap unsupported"
+  },
   "Diag_playback": {
     "One": "Viewer playback"
   },

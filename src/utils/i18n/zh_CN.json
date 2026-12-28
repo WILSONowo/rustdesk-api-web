@@ -905,6 +905,27 @@
   "Diag_encodeTail": {
     "One": "编码 P50/95/99 (ms)"
   },
+  "Diag_play_wait_ms": {
+    "One": "排队峰值 (ms)"
+  },
+  "Diag_play_decode_ms": {
+    "One": "解码峰值 (ms)"
+  },
+  "Diag_play_media_rtt": {
+    "One": "视频 RTT (ms)"
+  },
+  "Diag_mode_paced_hw": {
+    "One": "硬编限帧"
+  },
+  "Diag_mode_paced_sw": {
+    "One": "软编限帧"
+  },
+  "Diag_mode_resolution": {
+    "One": "超出分辨率限制"
+  },
+  "Diag_mode_limit": {
+    "One": "不支持指定码率上限"
+  },
   "Diag_playback": {
     "One": "控制端播放统计"
   },

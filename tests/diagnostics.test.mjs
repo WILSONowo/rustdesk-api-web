@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs'
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { rate, ms, avg, clock, featureOn, timeline, duration, trend, groups, loss, direct } from '../src/views/diagnostics/format.mjs'
@@ -37,4 +38,13 @@ test('direct, relayed and other attempts are disjoint', () => {
   assert.equal(one.relayHeight, 30)
   assert.equal(one.restHeight, 10)
   assert.deepEqual(trend(null), [])
+})
+
+test('playback timing and game status labels', () => {
+  for (const lang of ['en', 'zh_CN']) {
+    const labels = JSON.parse(readFileSync(new URL('../src/utils/i18n/' + lang + '.json', import.meta.url)))
+    for (const name of ['play_wait_ms', 'play_decode_ms', 'play_media_rtt', 'mode_paced_hw', 'mode_paced_sw', 'mode_resolution', 'mode_limit']) {
+      assert.ok(labels['Diag_' + name].One)
+    }
+  }
 })
