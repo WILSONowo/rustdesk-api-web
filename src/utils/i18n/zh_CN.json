@@ -896,6 +896,84 @@
   "Diag_frameSamples": {
     "One": "采样帧"
   },
+  "Diag_grabTail": {
+    "One": "采集 P50/95/99 (ms)"
+  },
+  "Diag_convertTail": {
+    "One": "转换 P50/95/99 (ms)"
+  },
+  "Diag_encodeTail": {
+    "One": "编码 P50/95/99 (ms)"
+  },
+  "Diag_gameStream": {
+    "One": "游戏串流"
+  },
+  "Diag_snapshot": {
+    "One": "每行取最近一次有效反馈。码率单位为 kbps，帧率单位为 FPS。提交后到屏幕显示的耗时尚未采集。"
+  },
+  "Diag_gameCause": {
+    "One": "调节原因"
+  },
+  "Diag_notMeasured": {
+    "One": "未采集"
+  },
+  "Diag_cause_0": {
+    "One": "正常"
+  },
+  "Diag_cause_1": {
+    "One": "发送积压"
+  },
+  "Diag_cause_2": {
+    "One": "接收端解码"
+  },
+  "Diag_cause_3": {
+    "One": "本地处理"
+  },
+  "Diag_cause_4": {
+    "One": "码率受限"
+  },
+  "Diag_game_target": {
+    "One": "目标帧率"
+  },
+  "Diag_game_budget": {
+    "One": "预算"
+  },
+  "Diag_game_applied": {
+    "One": "驱动接受"
+  },
+  "Diag_game_output": {
+    "One": "写入"
+  },
+  "Diag_game_received": {
+    "One": "接收"
+  },
+  "Diag_game_decoded": {
+    "One": "解码"
+  },
+  "Diag_game_submitted": {
+    "One": "提交"
+  },
+  "Diag_game_presented": {
+    "One": "呈现"
+  },
+  "Diag_game_gap": {
+    "One": "提交间隔 P95 (ms)"
+  },
+  "Diag_game_queue": {
+    "One": "等待 P95 (ms)"
+  },
+  "Diag_game_write": {
+    "One": "写入 P95 (ms)"
+  },
+  "Diag_game_skipped": {
+    "One": "累计跳过"
+  },
+  "Diag_game_peak_bytes": {
+    "One": "积压峰值 (B)"
+  },
+  "Diag_game_key_bytes": {
+    "One": "关键帧峰值 (B)"
+  },
   "Diag_pipelineChanges": {
     "One": "窗口内切换"
   },

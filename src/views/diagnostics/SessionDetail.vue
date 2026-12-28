@@ -81,6 +81,25 @@
                       <td v-for="key in ['grab_us','convert_us','encode_us']" :key="key">{{ (w.pipeline[key] / 1000).toFixed(2) }}</td>
                     </tr></tbody>
                   </table>
+                  <table v-if="r.detail.windows.some(w => w.pipeline?.tails_ms)">
+                    <thead><tr><th>{{ t('elapsed') }}</th><th v-for="k in ['grabTail','convertTail','encodeTail']" :key="k">{{ t(k) }}</th></tr></thead>
+                    <tbody><tr v-for="w in r.detail.windows.filter(w => w.pipeline?.tails_ms)" :key="w.ms">
+                      <td>{{ seconds(w.ms) }}</td>
+                      <td v-for="(values, i) in w.pipeline.tails_ms" :key="i">{{ values.join(' / ') }}</td>
+                    </tr></tbody>
+                  </table>
+                  <template v-if="r.detail.windows.some(w => w.game)">
+                    <h3>{{ t('gameStream') }}</h3>
+                    <p class="hint">{{ t('snapshot') }}</p>
+                    <table>
+                      <thead><tr><th>{{ t('elapsed') }}</th><th v-for="key in gameKeys" :key="key">{{ t('game_' + key) }}</th><th>{{ t('gameCause') }}</th></tr></thead>
+                      <tbody><tr v-for="w in r.detail.windows.filter(w => w.game)" :key="w.ms">
+                        <td>{{ seconds(w.ms) }}</td>
+                        <td v-for="key in gameKeys" :key="key">{{ w.game[key] ?? t('notMeasured') }}</td>
+                        <td>{{ t('cause_' + w.game.reason) }}</td>
+                      </tr></tbody>
+                    </table>
+                  </template>
                 </div>
               </section>
               <h3>{{ t('performance') }}</h3>
@@ -128,6 +147,7 @@ const props = defineProps({ trace: { type: String, required: true } })
 const visible = defineModel({ type: Boolean, required: true })
 const pair = ref(null)
 const failed = ref(false)
+const gameKeys = ['target', 'budget', 'applied', 'output', 'received', 'decoded', 'submitted', 'presented', 'gap', 'queue', 'write', 'skipped', 'peak_bytes', 'key_bytes']
 const milestones = new Set(['transport', 'login', 'encoded', 'painted'])
 const lines = computed(() => Object.fromEntries(['viewer', 'host'].map(role => [
   role, pair.value?.[role] ? timeline(pair.value[role].report) : [],

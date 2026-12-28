@@ -880,6 +880,84 @@
   "Diag_frameSamples": {
     "One": "Samples"
   },
+  "Diag_grabTail": {
+    "One": "Capture P50/95/99 (ms)"
+  },
+  "Diag_convertTail": {
+    "One": "Convert P50/95/99 (ms)"
+  },
+  "Diag_encodeTail": {
+    "One": "Encode P50/95/99 (ms)"
+  },
+  "Diag_gameStream": {
+    "One": "Game streaming"
+  },
+  "Diag_snapshot": {
+    "One": "Latest valid feedback per interval. Rates in kbps and FPS. Display timestamps are unavailable."
+  },
+  "Diag_gameCause": {
+    "One": "Limitation"
+  },
+  "Diag_notMeasured": {
+    "One": "Not measured"
+  },
+  "Diag_cause_0": {
+    "One": "Normal"
+  },
+  "Diag_cause_1": {
+    "One": "Send backlog"
+  },
+  "Diag_cause_2": {
+    "One": "Viewer decode"
+  },
+  "Diag_cause_3": {
+    "One": "Host processing"
+  },
+  "Diag_cause_4": {
+    "One": "Bitrate"
+  },
+  "Diag_game_target": {
+    "One": "Target FPS"
+  },
+  "Diag_game_budget": {
+    "One": "Budget"
+  },
+  "Diag_game_applied": {
+    "One": "Accepted"
+  },
+  "Diag_game_output": {
+    "One": "Written"
+  },
+  "Diag_game_received": {
+    "One": "Received"
+  },
+  "Diag_game_decoded": {
+    "One": "Decoded"
+  },
+  "Diag_game_submitted": {
+    "One": "Submitted"
+  },
+  "Diag_game_presented": {
+    "One": "Presented"
+  },
+  "Diag_game_gap": {
+    "One": "Submit gap P95 (ms)"
+  },
+  "Diag_game_queue": {
+    "One": "Queue P95 (ms)"
+  },
+  "Diag_game_write": {
+    "One": "Write P95 (ms)"
+  },
+  "Diag_game_skipped": {
+    "One": "Total skips"
+  },
+  "Diag_game_peak_bytes": {
+    "One": "Peak backlog (B)"
+  },
+  "Diag_game_key_bytes": {
+    "One": "Peak key frame (B)"
+  },
   "Diag_pipelineChanges": {
     "One": "In-window changes"
   },
