@@ -905,6 +905,51 @@
   "Diag_encodeTail": {
     "One": "编码 P50/95/99 (ms)"
   },
+  "Diag_playback": {
+    "One": "控制端播放统计"
+  },
+  "Diag_playMode": {
+    "One": "模式"
+  },
+  "Diag_playbackNote": {
+    "One": "按时段统计帧数。提交渲染后，实际显示时间由系统决定。"
+  },
+  "Diag_play_received": {
+    "One": "接收"
+  },
+  "Diag_play_decoded": {
+    "One": "解码"
+  },
+  "Diag_play_submitted": {
+    "One": "提交渲染"
+  },
+  "Diag_play_skipped": {
+    "One": "跳过旧画面"
+  },
+  "Diag_mode_standard": {
+    "One": "普通"
+  },
+  "Diag_mode_pending": {
+    "One": "协商中"
+  },
+  "Diag_mode_game": {
+    "One": "游戏"
+  },
+  "Diag_mode_session": {
+    "One": "会话条件受限"
+  },
+  "Diag_mode_encoder": {
+    "One": "编码器受限"
+  },
+  "Diag_mode_unsupported": {
+    "One": "对端不支持"
+  },
+  "Diag_mode_timeout": {
+    "One": "协商超时"
+  },
+  "Diag_mode_fallback": {
+    "One": "已回退"
+  },
   "Diag_gameStream": {
     "One": "游戏串流"
   },

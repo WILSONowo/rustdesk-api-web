@@ -72,6 +72,19 @@
                       <td v-for="key in ['target','ceiling','capacity','viewers','fps','rtt','queue','max_gap','stalls','kbps']" :key="key">{{ num(w[key]) }}</td>
                     </tr></tbody>
                   </table>
+                  <template v-if="r.detail.windows.some(w => w.playback)">
+                    <h3>{{ t('playback') }}</h3>
+                    <p class="muted">{{ t('playbackNote') }}</p>
+                    <table>
+                      <thead><tr><th>{{ t('elapsed') }}</th><th>{{ t('playMode') }}</th>
+                        <th v-for="k in playbackKeys" :key="k">{{ t('play_' + k) }}</th>
+                      </tr></thead>
+                      <tbody><tr v-for="w in r.detail.windows.filter(w => w.playback)" :key="w.ms">
+                        <td>{{ seconds(w.ms) }}</td><td>{{ t('mode_' + w.playback.mode) }}</td>
+                        <td v-for="k in playbackKeys" :key="k">{{ w.playback[k] ?? t('notMeasured') }}</td>
+                      </tr></tbody>
+                    </table>
+                  </template>
                   <table v-if="r.detail.windows.some(w => w.pipeline)">
                     <thead><tr><th v-for="key in ['elapsed','axis_capture','axis_acceleration','frameSamples','pipelineChanges','grabTime','convertTime','encodeTime']" :key="key">{{ t(key) }}</th></tr></thead>
                     <tbody><tr v-for="w in r.detail.windows.filter(w => w.pipeline)" :key="w.ms">
@@ -147,6 +160,7 @@ const props = defineProps({ trace: { type: String, required: true } })
 const visible = defineModel({ type: Boolean, required: true })
 const pair = ref(null)
 const failed = ref(false)
+const playbackKeys = ['received', 'decoded', 'submitted', 'skipped']
 const gameKeys = ['target', 'budget', 'applied', 'output', 'received', 'decoded', 'submitted', 'presented', 'gap', 'queue', 'write', 'skipped', 'peak_bytes', 'key_bytes']
 const milestones = new Set(['transport', 'login', 'encoded', 'painted'])
 const lines = computed(() => Object.fromEntries(['viewer', 'host'].map(role => [

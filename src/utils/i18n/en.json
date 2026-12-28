@@ -889,6 +889,51 @@
   "Diag_encodeTail": {
     "One": "Encode P50/95/99 (ms)"
   },
+  "Diag_playback": {
+    "One": "Viewer playback"
+  },
+  "Diag_playMode": {
+    "One": "Mode"
+  },
+  "Diag_playbackNote": {
+    "One": "Frame counts per interval. Display timing after submission depends on the system."
+  },
+  "Diag_play_received": {
+    "One": "Received"
+  },
+  "Diag_play_decoded": {
+    "One": "Decoded"
+  },
+  "Diag_play_submitted": {
+    "One": "Submitted"
+  },
+  "Diag_play_skipped": {
+    "One": "Superseded"
+  },
+  "Diag_mode_standard": {
+    "One": "Standard"
+  },
+  "Diag_mode_pending": {
+    "One": "Negotiating"
+  },
+  "Diag_mode_game": {
+    "One": "Game"
+  },
+  "Diag_mode_session": {
+    "One": "Session restricted"
+  },
+  "Diag_mode_encoder": {
+    "One": "Encoder unavailable"
+  },
+  "Diag_mode_unsupported": {
+    "One": "Unsupported"
+  },
+  "Diag_mode_timeout": {
+    "One": "Timed out"
+  },
+  "Diag_mode_fallback": {
+    "One": "Fallback"
+  },
   "Diag_gameStream": {
     "One": "Game streaming"
   },
