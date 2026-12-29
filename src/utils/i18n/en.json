@@ -1339,6 +1339,90 @@
   "Diag_timeline": {
     "One": "Connection timeline"
   },
+  "Diag_media_events": {
+    "One": "Media path recovery"
+  },
+  "Diag_media_attempt": {
+    "One": "Attempt"
+  },
+  "Diag_media_path": {
+    "One": "Path"
+  },
+  "Diag_media_stage": {
+    "One": "Event"
+  },
+  "Diag_media_elapsed": {
+    "One": "Elapsed"
+  },
+  "Diag_media_value": {
+    "One": "Time"
+  },
+  "Diag_media_auth": {
+    "One": "Authenticated"
+  },
+  "Diag_media_ready": {
+    "One": "Ready"
+  },
+  "Diag_media_key": {
+    "One": "Keyframe"
+  },
+  "Diag_media_primary_key": {
+    "One": "Primary keyframe"
+  },
+  "Diag_media_submit": {
+    "One": "Next submission"
+  },
+  "Diag_media_silent": {
+    "One": "Liveness timeout"
+  },
+  "Diag_media_quality": {
+    "One": "Path degraded"
+  },
+  "Diag_media_queue": {
+    "One": "Receive queue timeout"
+  },
+  "Diag_media_switch_timeout": {
+    "One": "Switch timeout"
+  },
+  "Diag_media_stream_timeout": {
+    "One": "Stream timeout"
+  },
+  "Diag_media_transport": {
+    "One": "Transport ended"
+  },
+  "Diag_media_peer_close": {
+    "One": "Peer closed"
+  },
+  "Diag_media_peer_fallback": {
+    "One": "Peer fallback"
+  },
+  "Diag_media_fallback": {
+    "One": "Path retired"
+  },
+  "Diag_media_rescue": {
+    "One": "Primary takeover"
+  },
+  "Diag_media_proof": {
+    "One": "Path echo"
+  },
+  "Diag_media_scheduler": {
+    "One": "Late timer"
+  },
+  "Diag_media_upload_full": {
+    "One": "Send queue full"
+  },
+  "Diag_media_key_timeout": {
+    "One": "Keyframe timeout"
+  },
+  "Diag_media_fast_retry": {
+    "One": "Early retry scheduled"
+  },
+  "Diag_media_primary": {
+    "One": "Primary"
+  },
+  "Diag_media_note": {
+    "One": "Time shows authentication duration, silence before echo or timer interval. Submission marks the next frame callback after a keyframe."
+  },
   "Diag_clockHelp": {
     "One": "Each side starts its own clock. Authorization includes processing and waiting for approval. First-frame timing ends at the UI callback."
   },

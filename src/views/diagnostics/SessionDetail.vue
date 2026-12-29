@@ -52,6 +52,19 @@
                 <dt>{{ t('probeCount') }}</dt><dd>{{ num(r.probes) }} / {{ num(r.replies) }}</dd>
               </dl>
               <section v-if="r.schema === 2 && r.detail">
+                <template v-if="r.detail.media?.length">
+                  <h3>{{ t('media_events') }}</h3>
+                  <table>
+                    <thead><tr><th v-for="key in ['elapsed','attempt','path','stage','value']" :key="key">{{ t('media_' + key) }}</th></tr></thead>
+                    <tbody><tr v-for="(event,i) in r.detail.media" :key="i">
+                      <td>{{ ms(event.ms) }}</td><td>{{ event.attempt }}</td>
+                      <td>{{ mediaPaths[event.family] || t('media_primary') }}</td>
+                      <td>{{ t('media_' + event.stage) }}</td>
+                      <td>{{ event.value ? ms(event.value) : empty }}</td>
+                    </tr></tbody>
+                  </table>
+                  <p class="muted">{{ t('media_note') }}</p>
+                </template>
                 <template v-if="r.detail.privacy?.length">
                   <h3>{{ t('scope_privacy') }}</h3>
                   <table>
@@ -187,6 +200,7 @@ const visible = defineModel({ type: Boolean, required: true })
 const pair = ref(null)
 const failed = ref(false)
 const phaseKeys = ['quic_answer_ms', 'authenticated_ms', 'prepared_ms', 'ready_ms']
+const mediaPaths = { 4: 'QUIC/v4', 6: 'QUIC/v6', 10: 'TLS Relay', 11: 'QUIC Relay' }
 const timingKeys = ['init_ms', 'work_ms', 'convert_ms', 'callback_ms', 'submit_gap_ms', 'late', 'failures']
 const playbackKeys = ['received', 'decoded', 'submitted', 'skipped', 'wait_ms', 'decode_ms', 'media_rtt']
 const gameKeys = ['target', 'budget', 'applied', 'output', 'received', 'decoded', 'submitted', 'presented', 'gap', 'queue', 'write', 'skipped', 'peak_bytes', 'key_bytes']

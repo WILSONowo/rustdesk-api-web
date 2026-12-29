@@ -1355,6 +1355,90 @@
   "Diag_timeline": {
     "One": "连接时间线"
   },
+  "Diag_media_events": {
+    "One": "媒体线路恢复"
+  },
+  "Diag_media_attempt": {
+    "One": "尝试"
+  },
+  "Diag_media_path": {
+    "One": "通道"
+  },
+  "Diag_media_stage": {
+    "One": "事件"
+  },
+  "Diag_media_elapsed": {
+    "One": "会话时间"
+  },
+  "Diag_media_value": {
+    "One": "耗时"
+  },
+  "Diag_media_auth": {
+    "One": "认证成功"
+  },
+  "Diag_media_ready": {
+    "One": "线路就绪"
+  },
+  "Diag_media_key": {
+    "One": "收到关键帧"
+  },
+  "Diag_media_primary_key": {
+    "One": "主路关键帧"
+  },
+  "Diag_media_submit": {
+    "One": "随后提交画面"
+  },
+  "Diag_media_silent": {
+    "One": "心跳超时"
+  },
+  "Diag_media_quality": {
+    "One": "线路持续降速"
+  },
+  "Diag_media_queue": {
+    "One": "接收队列超时"
+  },
+  "Diag_media_switch_timeout": {
+    "One": "切换确认超时"
+  },
+  "Diag_media_stream_timeout": {
+    "One": "流读写超时"
+  },
+  "Diag_media_transport": {
+    "One": "传输中断"
+  },
+  "Diag_media_peer_close": {
+    "One": "对端结束尝试"
+  },
+  "Diag_media_peer_fallback": {
+    "One": "对端回退"
+  },
+  "Diag_media_fallback": {
+    "One": "退出媒体线路"
+  },
+  "Diag_media_rescue": {
+    "One": "主路临时接管"
+  },
+  "Diag_media_proof": {
+    "One": "同路回显"
+  },
+  "Diag_media_scheduler": {
+    "One": "调度延迟"
+  },
+  "Diag_media_upload_full": {
+    "One": "发送队列满"
+  },
+  "Diag_media_key_timeout": {
+    "One": "关键帧超时"
+  },
+  "Diag_media_fast_retry": {
+    "One": "提前重试"
+  },
+  "Diag_media_primary": {
+    "One": "主路"
+  },
+  "Diag_media_note": {
+    "One": "耗时列显示认证用时、回显前的静默时间或调度间隔。提交时间取关键帧后首次画面提交回调。"
+  },
   "Diag_clockHelp": {
     "One": "两端各自从开始处理连接时计时。授权耗时包括协议处理和等待确认，首帧耗时计至界面收到首帧回调。"
   },
