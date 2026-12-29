@@ -14,7 +14,7 @@
       <h3>{{ T("SetupDownload") }}</h3>
       <div class="download-grid">
         <article v-for="(item, index) in downloads" :key="index" class="download-item">
-          <div><h3>{{ item.platform }} <span>{{ item.arch }}</span></h3><p>{{ item.version || T('ClientVersionUnspecified') }}</p></div>
+          <div><h3>{{ item.platform }} <span>{{ item.arch }}</span></h3><p>{{ item.version || T('ClientVersionUnspecified') }}<span v-if="item.recommended"> · {{ T('RecommendedPackage') }}</span></p></div>
           <a v-if="item.url" :href="item.url" target="_blank" rel="noopener noreferrer" class="download-link" :aria-label="`${T('DownloadClient')} ${item.platform} ${item.arch}`">{{ T('DownloadClient') }} <span aria-hidden="true">↗</span></a>
           <span v-else class="unavailable">{{ T('DownloadUnavailable') }}</span>
         </article>
@@ -40,6 +40,7 @@ import { useRouter } from 'vue-router'
 import { ElMessage } from 'element-plus'
 import { useUserStore } from '@/store/user'
 import { getClientResources } from '@/api/clientResources'
+import { currentDownloads } from '@/utils/release.mjs'
 import { copyText } from '@/utils/clipboard'
 import { T } from '@/utils/i18n'
 
@@ -54,13 +55,18 @@ const importRoutes = computed(() => {
   }
   return routes
 })
-const downloads = computed(() => resources.value.downloads.filter(item => item.enabled))
+const managed = ref(null)
+const downloads = computed(() => managed.value ?? resources.value.downloads.filter(item => item.enabled))
 const loading = ref(false), failed = ref(false)
 async function load() {
   if (loading.value) return
   loading.value = true
   failed.value = false
-  try { resources.value = (await getClientResources()).data }
+  try {
+    const [account, packages] = await Promise.all([getClientResources(), currentDownloads().catch(() => null)])
+    resources.value = account.data
+    managed.value = packages
+  }
   catch { failed.value = true }
   finally { loading.value = false }
 }

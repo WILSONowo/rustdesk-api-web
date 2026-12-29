@@ -2080,5 +2080,116 @@
   },
   "SignInAgain": {
     "One": "登录已过期，请重新登录"
+  },
+  "RecommendedPackage": {
+    "One": "推荐"
+  },
+  "ReleaseSync": {
+    "One": "客户端同步"
+  },
+  "ServingVersion": {
+    "One": "当前版本"
+  },
+  "LastChecked": {
+    "One": "上次检查"
+  },
+  "CheckRelease": {
+    "One": "检查更新"
+  },
+  "SyncRelease": {
+    "One": "立即同步"
+  },
+  "SyncOffline": {
+    "One": "同步服务暂时不可用"
+  },
+  "Diag_end": {
+    "One": "主连接结束"
+  },
+  "Diag_end_read_reset": {
+    "One": "接收时连接重置"
+  },
+  "Diag_end_read_error": {
+    "One": "接收失败"
+  },
+  "Diag_end_read_timeout": {
+    "One": "接收超时"
+  },
+  "Diag_end_read_eof": {
+    "One": "对端关闭传输"
+  },
+  "Diag_end_local_close": {
+    "One": "本端关闭"
+  },
+  "Diag_end_peer_close": {
+    "One": "对端结束会话"
+  },
+  "Diag_end_video_timeout": {
+    "One": "视频写入超时"
+  },
+  "Diag_end_control_timeout": {
+    "One": "控制写入超时"
+  },
+  "Diag_end_route_write": {
+    "One": "线路通知发送失败"
+  },
+  "Diag_end_fallback_write": {
+    "One": "回退通知发送失败"
+  },
+  "Diag_end_video_write": {
+    "One": "视频发送失败"
+  },
+  "Diag_end_control_write": {
+    "One": "控制消息发送失败"
+  },
+  "Diag_resume": {
+    "One": "断线恢复"
+  },
+  "Diag_resume_dial": {
+    "One": "连接中"
+  },
+  "Diag_resume_secured": {
+    "One": "通道已验证"
+  },
+  "Diag_resume_submitted": {
+    "One": "首帧已提交"
+  },
+  "Diag_resume_cancel": {
+    "One": "已取消"
+  },
+  "Diag_resume_failed": {
+    "One": "恢复失败"
+  },
+  "Diag_resume_frame": {
+    "One": "断线至首帧提交"
+  },
+  "Diag_resume_change": {
+    "One": "本地地址变化或恢复"
+  },
+  "Diag_dials": {
+    "One": "次尝试"
+  },
+  "Diag_totals": {
+    "One": "线路事件累计"
+  },
+  "Diag_media_reconnect": {
+    "One": "开始断线恢复"
+  },
+  "Diag_media_upload_closed": {
+    "One": "视频接收队列已关闭"
+  },
+  "Diag_media_recheck_timeout": {
+    "One": "复核超时"
+  },
+  "Diag_media_frame_open": {
+    "One": "建立视频流超时"
+  },
+  "Diag_media_frame_write": {
+    "One": "视频流写入超时"
+  },
+  "Diag_media_proof_write": {
+    "One": "活性验证写入超时"
+  },
+  "Diag_media_backup_write": {
+    "One": "备用控制写入超时"
   }
 }

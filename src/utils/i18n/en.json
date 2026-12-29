@@ -2094,5 +2094,116 @@
   },
   "SignInAgain": {
     "One": "Your session has expired. Sign in again."
+  },
+  "RecommendedPackage": {
+    "One": "Recommended"
+  },
+  "ReleaseSync": {
+    "One": "Client releases"
+  },
+  "ServingVersion": {
+    "One": "Current version"
+  },
+  "LastChecked": {
+    "One": "Last checked"
+  },
+  "CheckRelease": {
+    "One": "Check for updates"
+  },
+  "SyncRelease": {
+    "One": "Sync now"
+  },
+  "SyncOffline": {
+    "One": "Sync service unavailable"
+  },
+  "Diag_end": {
+    "One": "Connection ended"
+  },
+  "Diag_end_read_reset": {
+    "One": "Read reset"
+  },
+  "Diag_end_read_error": {
+    "One": "Read failed"
+  },
+  "Diag_end_read_timeout": {
+    "One": "Read timeout"
+  },
+  "Diag_end_read_eof": {
+    "One": "Transport EOF"
+  },
+  "Diag_end_local_close": {
+    "One": "Local close"
+  },
+  "Diag_end_peer_close": {
+    "One": "Remote close"
+  },
+  "Diag_end_video_timeout": {
+    "One": "Video write timeout"
+  },
+  "Diag_end_control_timeout": {
+    "One": "Control write timeout"
+  },
+  "Diag_end_route_write": {
+    "One": "Route signal failed"
+  },
+  "Diag_end_fallback_write": {
+    "One": "Fallback signal failed"
+  },
+  "Diag_end_video_write": {
+    "One": "Video send failed"
+  },
+  "Diag_end_control_write": {
+    "One": "Control send failed"
+  },
+  "Diag_resume": {
+    "One": "Recovery"
+  },
+  "Diag_resume_dial": {
+    "One": "Dialing"
+  },
+  "Diag_resume_secured": {
+    "One": "Channel verified"
+  },
+  "Diag_resume_submitted": {
+    "One": "First frame submitted"
+  },
+  "Diag_resume_cancel": {
+    "One": "Cancelled"
+  },
+  "Diag_resume_failed": {
+    "One": "Failed"
+  },
+  "Diag_resume_frame": {
+    "One": "Time to first submission after loss"
+  },
+  "Diag_resume_change": {
+    "One": "Local address changed or restored"
+  },
+  "Diag_dials": {
+    "One": "attempts"
+  },
+  "Diag_totals": {
+    "One": "Route totals"
+  },
+  "Diag_media_reconnect": {
+    "One": "Reconnecting"
+  },
+  "Diag_media_upload_closed": {
+    "One": "Video receiver closed"
+  },
+  "Diag_media_recheck_timeout": {
+    "One": "Recheck timeout"
+  },
+  "Diag_media_frame_open": {
+    "One": "Video stream open timeout"
+  },
+  "Diag_media_frame_write": {
+    "One": "Video stream write timeout"
+  },
+  "Diag_media_proof_write": {
+    "One": "Probe write timeout"
+  },
+  "Diag_media_backup_write": {
+    "One": "Backup control write timeout"
   }
 }

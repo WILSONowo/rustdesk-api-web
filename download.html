@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>下载客户端 · RustDeskRev</title>
+<style>
+*{box-sizing:border-box}
+:root{font:16px/1.6 system-ui,"Microsoft YaHei",sans-serif;color:#172237;background:#f5f7fa;--blue:#155cc0;--edge:#dfe5ee;--muted:#596880;--surface:white}
+body{max-width:62rem;margin:auto;padding:0 clamp(18px,4vw,46px) 40px}
+header,section,article{display:flex;justify-content:space-between;align-items:center;gap:14px}
+header{padding:22px 0;border-bottom:1px solid var(--edge)}
+strong{font-size:19px;letter-spacing:-.5px}
+a{color:var(--blue);text-underline-offset:4px;font-weight:550}
+h1{font-size:clamp(28px,4vw,40px);letter-spacing:-1px;margin:0}
+section{margin:40px 0 24px;flex-wrap:wrap}
+p{color:var(--muted);font-size:14px;margin:6px 0}
+article{border:1px solid var(--edge);border-radius:14px;background:var(--surface);padding:20px;flex-wrap:wrap}
+#packages{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:14px}
+h2{font-size:17px;margin:0}
+article a{font-size:14px;text-decoration:none;border:1px solid var(--edge);border-radius:9px;padding:9px 16px}
+article a:hover{border-color:var(--blue)}
+article:first-child.recommended{grid-column:1/-1;border-color:var(--blue)}
+.recommended a{color:var(--surface);background:var(--blue);border-color:var(--blue)}
+small{font-size:13px;color:var(--blue);margin-left:10px}
+details{flex-basis:100%;font-size:12px;color:var(--muted)}
+summary{cursor:pointer;width:fit-content}
+code{overflow-wrap:anywhere}
+@media(prefers-color-scheme:dark){:root{background:#11161f;color:#edf1f8;--surface:#1a212d;--edge:#344155;--muted:#afbdd1;--blue:#8ebcff}}
+</style>
+</head>
+<body>
+<header><strong>RustDeskRev</strong><a href="/_admin/">登录控制台</a></header>
+<main>
+<section><div><h1>下载客户端</h1><p id="version" role="status">正在获取最新版本…</p></div>
+<a id="notes" hidden>查看更新内容</a></section>
+<div id="packages"></div>
+<p id="help" hidden>首次安装 Windows 客户端推荐使用 Setup。升级时请选择与现有安装方式相同的格式。</p>
+</main>
+<template id="item"><article>
+<div><h2></h2><p></p></div><a download>下载</a>
+<details><summary>SHA-256</summary><code></code></details>
+</article></template>
+<script type="module">
+// @release-module
+const status = document.querySelector('#version')
+try {
+  const packages = await currentDownloads()
+  const v = packages[0].version
+  status.textContent = '最新版本 ' + v
+  const notes = document.querySelector('#notes')
+  notes.href = '/api/rev/updates/' + v
+  notes.hidden = false
+  document.querySelector('#help').hidden = false
+  for (const item of packages) {
+    const card = document.querySelector('#item').content.firstElementChild.cloneNode(true)
+    card.querySelector('h2').textContent = item.platform + ' · ' + item.label
+    if (item.recommended) {
+      card.className = 'recommended'
+      const badge = document.createElement('small')
+      badge.textContent = '当前系统推荐'
+      card.querySelector('h2').append(badge)
+    }
+    card.querySelector('p').textContent = item.arch.split(' · ')[0] + ' · ' + (item.size / 1048576).toFixed(1) + ' MB'
+    card.querySelector('code').textContent = item.hash
+    const link = card.querySelector('a')
+    link.href = item.url
+    link.setAttribute('aria-label', '下载 ' + item.platform + ' ' + item.label)
+    document.querySelector('#packages').append(card)
+  }
+} catch {
+  status.textContent = '暂时无法获取下载列表，请刷新重试。'
+}
+</script>
+</body>
+</html>

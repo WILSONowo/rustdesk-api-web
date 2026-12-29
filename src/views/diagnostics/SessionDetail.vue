@@ -52,6 +52,17 @@
                 <dt>{{ t('probeCount') }}</dt><dd>{{ num(r.probes) }} / {{ num(r.replies) }}</dd>
               </dl>
               <section v-if="r.schema === 2 && r.detail">
+                <dl v-if="r.detail.end || r.detail.recovery || r.detail.reasons?.length">
+                  <template v-if="r.detail.end"><dt>{{ t('end') }}</dt><dd>{{ t('end_' + r.detail.end) }}</dd></template>
+                  <template v-if="r.detail.recovery">
+                    <dt>{{ t('resume') }}</dt><dd>{{ t('resume_' + r.detail.recovery.result) }} · {{ r.detail.recovery.dials }} {{ t('dials') }} · {{ ms(r.detail.recovery.elapsed_ms) }}</dd>
+                    <dt>{{ t('resume_frame') }}</dt><dd>{{ ms(r.detail.recovery.frame_ms) }}</dd>
+                    <dt>{{ t('resume_change') }}</dt><dd>{{ ms(r.detail.recovery.changed_ms) }}</dd>
+                  </template>
+                  <template v-if="r.detail.reasons?.length">
+                    <dt>{{ t('totals') }}</dt><dd><span v-for="item in r.detail.reasons" :key="item.stage">{{ t('media_' + item.stage) }} × {{ item.count }}　</span></dd>
+                  </template>
+                </dl>
                 <template v-if="r.detail.media?.length">
                   <h3>{{ t('media_events') }}</h3>
                   <table>

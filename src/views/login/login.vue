@@ -17,6 +17,7 @@
         <el-button native-type="submit" :loading="loggingIn" :disabled="captchaLoading" type="primary" class="auth-primary">{{ T('Login') }}</el-button>
         <div class="auth-links">
           <el-button v-if="allowRegister" link type="primary" @click="register">{{ T('Register') }}</el-button>
+          <el-link href="/download" type="primary" :underline="false">{{ T('DownloadClient') }}</el-link>
           <el-button link @click="router.push('/reset-password')">{{ T('ForgotPassword') }}</el-button>
         </div>
       </el-form>

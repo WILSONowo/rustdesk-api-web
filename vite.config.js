@@ -75,6 +75,14 @@ const conf = {
   },
   plugins: [
     vue(),
+    {
+      name: 'standalone-download',
+      generateBundle() {
+        const page = fs.readFileSync('download.html', 'utf8')
+        const release = fs.readFileSync('src/utils/release.mjs', 'utf8')
+        this.emitFile({ type: 'asset', fileName: 'download.html', source: page.replace('// @release-module', () => release) })
+      },
+    },
   ],
 }
 

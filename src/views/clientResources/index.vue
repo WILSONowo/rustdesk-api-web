@@ -3,6 +3,25 @@
     <el-alert v-if="failed" :title="T('ClientResourcesLoadFailed')" type="error" :closable="false"><el-button text @click="load">{{ T('Refresh') }}</el-button></el-alert>
     <el-form v-else ref="formRef" :model="form" label-position="top" :disabled="saving || !ready" @submit.prevent="save">
       <el-card shadow="never">
+        <template #header><div class="section-heading">
+          <h2 class="section-title">{{ T('ReleaseSync') }}</h2>
+          <el-link href="/download" type="primary">{{ T('ClientDownloads') }} ↗</el-link>
+        </div></template>
+        <div class="section-heading">
+          <div>
+            <p>{{ T('ServingVersion') }} · {{ status.current || packages?.[0]?.version || '—' }}</p>
+            <p>GitHub · {{ status.available || '—' }}</p>
+            <p>{{ T('LastChecked') }} · {{ status.checked ? new Date(status.checked * 1000).toLocaleString() : '—' }}</p>
+          </div>
+          <div>
+            <el-button :disabled="pending || status.busy" @click="refresh(checkRelease)">{{ T('CheckRelease') }}</el-button>
+            <el-button type="primary" :loading="status.busy" :disabled="pending" @click="refresh(syncRelease)">{{ T('SyncRelease') }}</el-button>
+          </div>
+        </div>
+        <el-alert v-if="status.offline || status.error" class="config-card" type="warning" :closable="false"
+          :title="status.offline ? T('SyncOffline') : status.error" />
+      </el-card>
+      <el-card v-if="status.offline && !packages" shadow="never" class="config-card">
         <template #header><div class="section-heading"><div><h2 class="section-title">{{ T('ClientDownloads') }}</h2><p>{{ T('DownloadSettingsHelp') }}</p></div><el-button :disabled="form.downloads.length >= 24" @click="addDownload">{{ T('AddDownload') }}</el-button></div></template>
         <el-empty v-if="!form.downloads.length" :description="T('DownloadsNotConfigured')" :image-size="60" />
         <section v-for="(item, index) in form.downloads" :key="item._key" class="download-editor">
@@ -30,10 +49,11 @@
 </template>
 
 <script setup>
-import { computed, onMounted, reactive, ref } from 'vue'
+import { computed, onMounted, onBeforeUnmount, reactive, ref } from 'vue'
 import { onBeforeRouteLeave, useRouter } from 'vue-router'
 import { ElMessage, ElMessageBox } from 'element-plus'
-import { getClientResources, saveClientResources } from '@/api/clientResources'
+import { currentDownloads } from '@/utils/release.mjs'
+import { getClientResources, saveClientResources, releaseStatus, checkRelease, syncRelease } from '@/api/clientResources'
 import { T } from '@/utils/i18n'
 
 const platforms = ['Windows', 'macOS', 'Linux', 'Android']
@@ -82,7 +102,21 @@ onBeforeRouteLeave(async () => {
   if (!dirty.value) return true
   return await ElMessageBox.confirm(T('DiscardClientResources'), T('UnsavedClientResources'), { confirmButtonText: T('DiscardChanges'), cancelButtonText: T('KeepEditing'), closeOnClickModal: false, type: 'warning' }).then(() => true).catch(() => false)
 })
-onMounted(load)
+const status = ref({}), packages = ref(null), pending = ref(false)
+let timer, stopped = false
+async function refresh(action = releaseStatus) {
+  if (pending.value) return
+  pending.value = true
+  clearTimeout(timer)
+  try {
+    status.value = (await action()).data
+    if (!status.value.busy) packages.value = await currentDownloads().catch(() => null)
+    if (!status.value.offline && !stopped) timer = setTimeout(() => refresh(), status.value.busy ? 2500 : 60000)
+  } catch { status.value = { offline: true } }
+  finally { pending.value = false }
+}
+onMounted(() => { load(); refresh() })
+onBeforeUnmount(() => { stopped = true; clearTimeout(timer) })
 </script>
 
 <style scoped lang="scss">
