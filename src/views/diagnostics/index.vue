@@ -133,6 +133,12 @@
             <el-select v-model="query.scope" :aria-label="t('scope_all')" :placeholder="t('scope_all')" :empty-values="[null, undefined]" class="session-select">
               <el-option v-for="key in scopes" :key="key" :value="key === 'all' ? '' : key" :label="t('scope_' + key)" />
             </el-select>
+            <template v-if="query.scope === 'privacy'">
+              <el-select v-for="field in ['mode','stage']" :key="field" v-model="query[field]" clearable
+                :aria-label="t('p_' + field)" :placeholder="t('p_' + field)" class="session-select">
+                <el-option v-for="k in privacyOptions[field]" :key="k" :value="k" :label="t('p_' + k)" />
+              </el-select>
+            </template>
             <el-select v-model="query.route" :aria-label="t('allRoutes')" :placeholder="t('allRoutes')" :empty-values="[null, undefined]" class="session-select">
               <el-option :label="t('allRoutes')" value="" />
               <el-option v-for="(label, key) in routeKeys" :key="key" :value="key" :label="label" />
@@ -145,6 +151,18 @@
           </div>
         </div>
         <p class="note session-note">{{ t('sessionHelp') }}</p>
+        <template v-if="query.scope === 'privacy' && privacyGroups.length">
+          <h3>{{ t('p_rate') }} · {{ privacyRate }}</h3>
+          <small>{{ t('p_note') }}</small>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th v-for="k in [...privacyColumns,'count']" :key="k">{{ t('p_' + k) }}</th></tr></thead>
+              <tbody><tr v-for="(g,i) in privacyGroups" :key="i">
+                <td v-for="k in privacyColumns" :key="k">{{ t('p_' + g[k]) }}</td><td>{{ num(g.count) }}</td>
+              </tr></tbody>
+            </table>
+          </div>
+        </template>
         <el-alert v-if="listFailed" :title="t('error')" type="error" :closable="false">
           <el-button text @click="list()">{{ t('retry') }}</el-button>
         </el-alert>
@@ -192,7 +210,22 @@ import {
 import SessionDetail from './SessionDetail.vue'
 
 const filters = reactive({ days: 7, version: '', os: '' })
-const query = reactive({ scope: '', route: '', issue: '' })
+const query = reactive({ scope: '', route: '', issue: '', mode: '', stage: '' })
+const privacyOptions = {
+  mode: ['1','2','0'],
+  stage: ['request','permission','prepare','activate','capture','restore','driver','component','service','display'],
+}
+const privacyColumns = ['mode','action','stage','result']
+const privacyGroups = ref([])
+const privacyRate = computed(() => {
+  let ok = 0, total = 0
+  for (const g of privacyGroups.value) {
+    if (g.action !== 'on' || ['cancelled','pending'].includes(g.result)) continue
+    total += g.count
+    if (g.result === 'ok') ok += g.count
+  }
+  return total ? ((100 * ok / total).toFixed(1) + '% (' + ok + '/' + total + ')') : '—'
+})
 const summary = ref(null)
 const versions = ref([])
 const rows = ref([])
@@ -231,10 +264,11 @@ async function list(before = 0) {
   const id = ++listRequest
   listing.value = true
   listFailed.value = false
-  if (!before) { rows.value = []; next.value = 0 }
+  if (!before) { rows.value = []; privacyGroups.value = []; next.value = 0 }
   try {
     const { data } = await getSessions({ ...filters, ...query, before })
     if (id !== listRequest) return
+    if (!before) privacyGroups.value = data.privacy || []
     const known = new Set(rows.value.map(r => r.trace))
     rows.value.push(...data.items.filter(r => !known.has(r.trace)))
     next.value = data.next

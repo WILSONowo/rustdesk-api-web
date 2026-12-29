@@ -1216,6 +1216,111 @@
   "Diag_scope_paired": {
     "One": "Both sides reported"
   },
+  "Diag_scope_privacy": {
+    "One": "Privacy mode"
+  },
+  "Diag_p_note": {
+    "One": "Last 16 actions per session by host version. Activation rate counts completed requests and excludes cancellations."
+  },
+  "Diag_p_unknown": {
+    "One": "Unconfirmed"
+  },
+  "Diag_p_mode": {
+    "One": "Mode"
+  },
+  "Diag_p_stage": {
+    "One": "Stage"
+  },
+  "Diag_p_action": {
+    "One": "Action"
+  },
+  "Diag_p_result": {
+    "One": "Result"
+  },
+  "Diag_p_count": {
+    "One": "Count"
+  },
+  "Diag_p_ms": {
+    "One": "Offset"
+  },
+  "Diag_p_cost": {
+    "One": "Duration"
+  },
+  "Diag_p_rate": {
+    "One": "Activation success"
+  },
+  "Diag_p_1": {
+    "One": "Mode 1"
+  },
+  "Diag_p_2": {
+    "One": "Mode 2"
+  },
+  "Diag_p_0": {
+    "One": "Other"
+  },
+  "Diag_p_request": {
+    "One": "Request"
+  },
+  "Diag_p_permission": {
+    "One": "Permission"
+  },
+  "Diag_p_prepare": {
+    "One": "Preparation"
+  },
+  "Diag_p_activate": {
+    "One": "Activation"
+  },
+  "Diag_p_capture": {
+    "One": "Capture"
+  },
+  "Diag_p_restore": {
+    "One": "Restore"
+  },
+  "Diag_p_driver": {
+    "One": "Driver"
+  },
+  "Diag_p_component": {
+    "One": "Component"
+  },
+  "Diag_p_service": {
+    "One": "Service"
+  },
+  "Diag_p_display": {
+    "One": "Display switch"
+  },
+  "Diag_p_on": {
+    "One": "Enable"
+  },
+  "Diag_p_off": {
+    "One": "Disable"
+  },
+  "Diag_p_pending": {
+    "One": "Pending"
+  },
+  "Diag_p_cancelled": {
+    "One": "Cancelled"
+  },
+  "Diag_p_ok": {
+    "One": "Success"
+  },
+  "Diag_p_denied": {
+    "One": "Denied"
+  },
+  "Diag_p_missing": {
+    "One": "Missing file"
+  },
+  "Diag_p_timeout": {
+    "One": "Timeout"
+  },
+  "Diag_p_busy": {
+    "One": "Busy"
+  },
+  "Diag_p_unsupported": {
+    "One": "Unsupported"
+  },
+  "Diag_p_failed": {
+    "One": "Failed"
+  },
   "Diag_scope_host": {
     "One": "Host only"
   },

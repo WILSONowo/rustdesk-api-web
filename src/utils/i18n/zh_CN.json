@@ -1232,6 +1232,111 @@
   "Diag_scope_paired": {
     "One": "双端已配对"
   },
+  "Diag_scope_privacy": {
+    "One": "隐私模式"
+  },
+  "Diag_p_note": {
+    "One": "按被控端版本统计每个会话最近 16 次操作。开启成功率仅统计已完成的开启请求，排除已取消的请求。"
+  },
+  "Diag_p_unknown": {
+    "One": "未确认"
+  },
+  "Diag_p_mode": {
+    "One": "模式"
+  },
+  "Diag_p_stage": {
+    "One": "阶段"
+  },
+  "Diag_p_action": {
+    "One": "操作"
+  },
+  "Diag_p_result": {
+    "One": "结果"
+  },
+  "Diag_p_count": {
+    "One": "次数"
+  },
+  "Diag_p_ms": {
+    "One": "会话时间"
+  },
+  "Diag_p_cost": {
+    "One": "耗时"
+  },
+  "Diag_p_rate": {
+    "One": "开启成功率"
+  },
+  "Diag_p_1": {
+    "One": "模式1"
+  },
+  "Diag_p_2": {
+    "One": "模式2"
+  },
+  "Diag_p_0": {
+    "One": "其他"
+  },
+  "Diag_p_request": {
+    "One": "请求"
+  },
+  "Diag_p_permission": {
+    "One": "权限检查"
+  },
+  "Diag_p_prepare": {
+    "One": "准备"
+  },
+  "Diag_p_activate": {
+    "One": "启用"
+  },
+  "Diag_p_capture": {
+    "One": "画面采集"
+  },
+  "Diag_p_restore": {
+    "One": "恢复桌面"
+  },
+  "Diag_p_driver": {
+    "One": "驱动"
+  },
+  "Diag_p_component": {
+    "One": "组件"
+  },
+  "Diag_p_service": {
+    "One": "服务"
+  },
+  "Diag_p_display": {
+    "One": "显示切换"
+  },
+  "Diag_p_on": {
+    "One": "开启"
+  },
+  "Diag_p_off": {
+    "One": "关闭"
+  },
+  "Diag_p_pending": {
+    "One": "处理中"
+  },
+  "Diag_p_cancelled": {
+    "One": "已取消"
+  },
+  "Diag_p_ok": {
+    "One": "成功"
+  },
+  "Diag_p_denied": {
+    "One": "权限不足"
+  },
+  "Diag_p_missing": {
+    "One": "缺少文件"
+  },
+  "Diag_p_timeout": {
+    "One": "超时"
+  },
+  "Diag_p_busy": {
+    "One": "已占用"
+  },
+  "Diag_p_unsupported": {
+    "One": "不支持"
+  },
+  "Diag_p_failed": {
+    "One": "失败"
+  },
   "Diag_scope_host": {
     "One": "仅被控端"
   },

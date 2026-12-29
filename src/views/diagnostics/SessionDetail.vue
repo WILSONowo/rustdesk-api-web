@@ -52,6 +52,17 @@
                 <dt>{{ t('probeCount') }}</dt><dd>{{ num(r.probes) }} / {{ num(r.replies) }}</dd>
               </dl>
               <section v-if="r.schema === 2 && r.detail">
+                <template v-if="r.detail.privacy?.length">
+                  <h3>{{ t('scope_privacy') }}</h3>
+                  <table>
+                    <thead><tr><th v-for="key in ['ms','mode','action','stage','result','cost']" :key="key">{{ t('p_' + key) }}</th></tr></thead>
+                    <tbody><tr v-for="(event,i) in r.detail.privacy" :key="i">
+                      <td>{{ ms(event.ms) }}</td>
+                      <td v-for="k in ['mode','action','stage','result']" :key="k">{{ t('p_' + event[k]) }}</td>
+                      <td>{{ event.result === 'pending' ? '—' : ms(event.cost) }}</td>
+                    </tr></tbody>
+                  </table>
+                </template>
                 <h3>{{ t('qualityWindows') }}</h3>
                 <dl>
                   <template v-if="role === 'viewer'">
