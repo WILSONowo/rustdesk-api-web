@@ -69,10 +69,10 @@
                 </dl>
                 <p class="muted">{{ t('sampleNote') }}</p>
                 <div v-if="r.detail.windows.length" class="quality-history">
-                  <table><thead><tr><th v-for="key in ['elapsed','route','target','ceiling','capacity','viewers','fps','rtt','queue','maxGap','longGap','bitrate']" :key="key">{{ t(key) }}</th></tr></thead>
+                  <table><thead><tr><th v-for="key in ['elapsed','route','target','ceiling','capacity','viewers','fps','rtt','queue','maxGap','longGap','bitrate',...(role === 'viewer' ? ['noFrameMs'] : ['dequeueMs','writeMs','pendingMs'])]" :key="key">{{ t(key) }}</th></tr></thead>
                     <tbody><tr v-for="w in r.detail.windows" :key="w.ms">
                       <td>{{ seconds(w.ms) }}</td><td>{{ pathLabel(w.path) }}{{ w.split ? ' + ' + t('active') : '' }}</td>
-                      <td v-for="key in ['target','ceiling','capacity','viewers','fps','rtt','queue','max_gap','stalls','kbps']" :key="key">{{ num(w[key]) }}</td>
+                      <td v-for="key in ['target','ceiling','capacity','viewers','fps','rtt','queue','max_gap','stalls','kbps',...(role === 'viewer' ? ['no_frame_ms'] : ['dequeue_ms','write_ms','pending_ms'])]" :key="key">{{ num(w[key]) }}</td>
                     </tr></tbody>
                   </table>
                   <template v-if="r.detail.windows.some(w => w.playback)">

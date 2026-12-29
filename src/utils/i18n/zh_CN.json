@@ -821,6 +821,18 @@
   "Diag_viewers": {
     "One": "观看数"
   },
+  "Diag_noFrameMs": {
+    "One": "距末帧 (ms)"
+  },
+  "Diag_dequeueMs": {
+    "One": "出队等待峰值 (ms)"
+  },
+  "Diag_writeMs": {
+    "One": "写入耗时峰值 (ms)"
+  },
+  "Diag_pendingMs": {
+    "One": "待发帧年龄峰值 (ms)"
+  },
   "Diag_maxGap": {
     "One": "最大收帧间隔"
   },

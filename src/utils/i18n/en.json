@@ -805,6 +805,18 @@
   "Diag_viewers": {
     "One": "Viewers"
   },
+  "Diag_noFrameMs": {
+    "One": "Since last frame (ms)"
+  },
+  "Diag_dequeueMs": {
+    "One": "Peak queue wait (ms)"
+  },
+  "Diag_writeMs": {
+    "One": "Peak write time (ms)"
+  },
+  "Diag_pendingMs": {
+    "One": "Oldest pending frame (ms)"
+  },
   "Diag_maxGap": {
     "One": "Max receive gap"
   },
