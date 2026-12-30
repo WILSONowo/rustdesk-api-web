@@ -1411,6 +1411,42 @@
   "Diag_age_paint_ms": {
     "One": "Last paint callback age"
   },
+  "Diag_true_color": {
+    "One": "True color requested"
+  },
+  "Diag_color_on": {
+    "One": "On"
+  },
+  "Diag_color_off": {
+    "One": "Off"
+  },
+  "Diag_pixel_path": {
+    "One": "Chroma and processing"
+  },
+  "Diag_pixel_420": {
+    "One": "4:2:0"
+  },
+  "Diag_pixel_software444": {
+    "One": "Software 4:4:4"
+  },
+  "Diag_pixel_nvenc444": {
+    "One": "NVENC 4:4:4"
+  },
+  "Diag_pixel_qsv444": {
+    "One": "QSV 4:4:4"
+  },
+  "Diag_pixel_va444": {
+    "One": "VA-API 4:4:4"
+  },
+  "Diag_pixel_cuda_read444": {
+    "One": "NVDEC 4:4:4 readback"
+  },
+  "Diag_pixel_va_read444": {
+    "One": "VA-API 4:4:4 readback"
+  },
+  "Diag_pixel_rext_rejected": {
+    "One": "Hardware 4:4:4 decode failed"
+  },
   "Diag_active_probes": {
     "One": "Liveness probes"
   },

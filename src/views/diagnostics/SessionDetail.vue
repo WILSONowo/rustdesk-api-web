@@ -53,6 +53,12 @@
               </dl>
               <section v-if="r.schema === 2 && r.detail">
                 <dl v-if="r.detail.health">
+                  <template v-if="r.detail.health.true_color != null">
+                    <dt>{{ t('true_color') }}</dt><dd>{{ t(r.detail.health.true_color ? 'color_on' : 'color_off') }}</dd>
+                  </template>
+                  <template v-if="r.detail.health.pixel_path">
+                    <dt>{{ t('pixel_path') }}</dt><dd>{{ t('pixel_' + r.detail.health.pixel_path) }}</dd>
+                  </template>
                   <template v-for="k in healthFields" :key="k">
                     <template v-if="r.detail.health[k] != null">
                       <dt>{{ t('age_' + k) }}</dt><dd>{{ ms(r.detail.health[k]) }}</dd>
