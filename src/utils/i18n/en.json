@@ -1444,6 +1444,15 @@
   "Diag_pixel_va_read444": {
     "One": "VA-API 4:4:4 readback"
   },
+  "Diag_pixel_avc_main": {
+    "One": "H.264 main view"
+  },
+  "Diag_pixel_avc_joined": {
+    "One": "H.264 recombined 4:4:4"
+  },
+  "Diag_pixel_avc_adaptive": {
+    "One": "H.264 adaptive 4:4:4"
+  },
   "Diag_pixel_rext_rejected": {
     "One": "Hardware 4:4:4 decode failed"
   },

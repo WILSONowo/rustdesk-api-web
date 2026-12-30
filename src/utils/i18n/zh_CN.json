@@ -1460,6 +1460,15 @@
   "Diag_pixel_va_read444": {
     "One": "VA-API 4:4:4 回读"
   },
+  "Diag_pixel_avc_main": {
+    "One": "H.264 主图"
+  },
+  "Diag_pixel_avc_joined": {
+    "One": "H.264 真彩重组"
+  },
+  "Diag_pixel_avc_adaptive": {
+    "One": "H.264 自适应真彩"
+  },
   "Diag_pixel_rext_rejected": {
     "One": "硬件真彩解码失败"
   },
