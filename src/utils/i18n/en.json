@@ -1387,6 +1387,66 @@
   "Diag_media_stream_timeout": {
     "One": "Stream timeout"
   },
+  "Diag_age_control_ms": {
+    "One": "Last control response age"
+  },
+  "Diag_age_capture_ms": {
+    "One": "Last capture age"
+  },
+  "Diag_age_encode_ms": {
+    "One": "Last encode age"
+  },
+  "Diag_age_encode_gap_ms": {
+    "One": "Peak encode gap"
+  },
+  "Diag_age_receive_ms": {
+    "One": "Last frame age"
+  },
+  "Diag_age_decode_ms": {
+    "One": "Last decode age"
+  },
+  "Diag_age_submit_ms": {
+    "One": "Last submission age"
+  },
+  "Diag_age_paint_ms": {
+    "One": "Last paint callback age"
+  },
+  "Diag_active_probes": {
+    "One": "Liveness probes"
+  },
+  "Diag_media_candidate": {
+    "One": "Candidate not selected"
+  },
+  "Diag_media_replaced": {
+    "One": "Path replaced"
+  },
+  "Diag_media_quic_idle": {
+    "One": "QUIC idle timeout"
+  },
+  "Diag_media_quic_close": {
+    "One": "QUIC peer closed"
+  },
+  "Diag_media_stream_closed": {
+    "One": "Media stream closed"
+  },
+  "Diag_media_control_closed": {
+    "One": "Control channel closed"
+  },
+  "Diag_media_probe": {
+    "One": "Control probe"
+  },
+  "Diag_media_probe_ack": {
+    "One": "Probe acknowledged"
+  },
+  "Diag_media_probe_timeout": {
+    "One": "Control probe expired"
+  },
+  "Diag_media_relay_slot": {
+    "One": "Relay slot"
+  },
+  "Diag_media_video_refresh": {
+    "One": "Keyframe requested"
+  },
   "Diag_media_transport": {
     "One": "Transport ended"
   },

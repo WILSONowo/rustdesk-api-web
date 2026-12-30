@@ -1403,6 +1403,66 @@
   "Diag_media_stream_timeout": {
     "One": "流读写超时"
   },
+  "Diag_age_control_ms": {
+    "One": "距上次控制响应"
+  },
+  "Diag_age_capture_ms": {
+    "One": "距上次采集"
+  },
+  "Diag_age_encode_ms": {
+    "One": "距上次编码"
+  },
+  "Diag_age_encode_gap_ms": {
+    "One": "最大编码间隔"
+  },
+  "Diag_age_receive_ms": {
+    "One": "距上次收帧"
+  },
+  "Diag_age_decode_ms": {
+    "One": "距上次解码"
+  },
+  "Diag_age_submit_ms": {
+    "One": "距上次提交"
+  },
+  "Diag_age_paint_ms": {
+    "One": "距上次显示回调"
+  },
+  "Diag_active_probes": {
+    "One": "断线探测次数"
+  },
+  "Diag_media_candidate": {
+    "One": "候选未选中"
+  },
+  "Diag_media_replaced": {
+    "One": "线路被替换"
+  },
+  "Diag_media_quic_idle": {
+    "One": "QUIC 空闲超时"
+  },
+  "Diag_media_quic_close": {
+    "One": "QUIC 对端关闭"
+  },
+  "Diag_media_stream_closed": {
+    "One": "媒体流中断"
+  },
+  "Diag_media_control_closed": {
+    "One": "控制通道已关闭"
+  },
+  "Diag_media_probe": {
+    "One": "发起控制探测"
+  },
+  "Diag_media_probe_ack": {
+    "One": "收到探测响应"
+  },
+  "Diag_media_probe_timeout": {
+    "One": "控制探测超时"
+  },
+  "Diag_media_relay_slot": {
+    "One": "中继序号"
+  },
+  "Diag_media_video_refresh": {
+    "One": "请求新关键帧"
+  },
   "Diag_media_transport": {
     "One": "传输中断"
   },

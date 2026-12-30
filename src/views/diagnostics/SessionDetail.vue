@@ -52,6 +52,14 @@
                 <dt>{{ t('probeCount') }}</dt><dd>{{ num(r.probes) }} / {{ num(r.replies) }}</dd>
               </dl>
               <section v-if="r.schema === 2 && r.detail">
+                <dl v-if="r.detail.health">
+                  <template v-for="k in healthFields" :key="k">
+                    <template v-if="r.detail.health[k] != null">
+                      <dt>{{ t('age_' + k) }}</dt><dd>{{ ms(r.detail.health[k]) }}</dd>
+                    </template>
+                  </template>
+                  <template v-if="r.detail.health.probes"><dt>{{ t('active_probes') }}</dt><dd>{{ num(r.detail.health.probes) }}</dd></template>
+                </dl>
                 <dl v-if="r.detail.end || r.detail.recovery || r.detail.reasons?.length">
                   <template v-if="r.detail.end"><dt>{{ t('end') }}</dt><dd>{{ t('end_' + r.detail.end) }}</dd></template>
                   <template v-if="r.detail.recovery">
@@ -71,7 +79,7 @@
                       <td>{{ ms(event.ms) }}</td><td>{{ event.attempt }}</td>
                       <td>{{ mediaPaths[event.family] || t('media_primary') }}</td>
                       <td>{{ t('media_' + event.stage) }}</td>
-                      <td>{{ event.value ? ms(event.value) : empty }}</td>
+                      <td>{{ event.stage === 'relay_slot' ? num(event.value) : event.value ? ms(event.value) : empty }}</td>
                     </tr></tbody>
                   </table>
                   <p class="muted">{{ t('media_note') }}</p>
@@ -211,6 +219,7 @@ const visible = defineModel({ type: Boolean, required: true })
 const pair = ref(null)
 const failed = ref(false)
 const phaseKeys = ['quic_answer_ms', 'authenticated_ms', 'prepared_ms', 'ready_ms']
+const healthFields = ['control_ms', 'capture_ms', 'encode_ms', 'encode_gap_ms', 'receive_ms', 'decode_ms', 'submit_ms', 'paint_ms']
 const mediaPaths = { 4: 'QUIC/v4', 6: 'QUIC/v6', 10: 'TLS Relay', 11: 'QUIC Relay' }
 const timingKeys = ['init_ms', 'work_ms', 'convert_ms', 'callback_ms', 'submit_gap_ms', 'late', 'failures']
 const playbackKeys = ['received', 'decoded', 'submitted', 'skipped', 'wait_ms', 'decode_ms', 'media_rtt']
