@@ -931,6 +931,9 @@
   "Diag_late": {
     "One": "Work ≥100 ms"
   },
+  "Diag_no_output": {
+    "One": "No decoded output"
+  },
   "Diag_failures": {
     "One": "Failures"
   },

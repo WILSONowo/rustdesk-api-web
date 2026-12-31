@@ -947,6 +947,9 @@
   "Diag_late": {
     "One": "处理 ≥100 ms"
   },
+  "Diag_no_output": {
+    "One": "解码未出帧"
+  },
   "Diag_failures": {
     "One": "处理失败"
   },

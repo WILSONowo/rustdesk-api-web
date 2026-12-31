@@ -118,9 +118,11 @@
                 </dl>
                 <p class="muted">{{ t('sampleNote') }}</p>
                 <div v-if="r.detail.windows.length" class="quality-history">
-                  <table><thead><tr><th v-for="key in ['elapsed','route','target','ceiling','capacity','viewers','fps','rtt','queue','maxGap','longGap','bitrate',...(role === 'viewer' ? ['noFrameMs'] : ['dequeueMs','writeMs','pendingMs'])]" :key="key">{{ t(key) }}</th></tr></thead>
+                  <table><thead><tr><th v-for="key in ['elapsed','route','axis_codec','pixel_path','target','ceiling','capacity','viewers','fps','rtt','queue','maxGap','longGap','bitrate',...(role === 'viewer' ? ['noFrameMs'] : ['dequeueMs','writeMs','pendingMs'])]" :key="key">{{ t(key) }}</th></tr></thead>
                     <tbody><tr v-for="w in r.detail.windows" :key="w.ms">
                       <td>{{ seconds(w.ms) }}</td><td>{{ pathLabel(w.path) }}{{ w.split ? ' + ' + t('active') : '' }}</td>
+                      <td>{{ w.codec ? groupLabel('codec', w.codec) : t('notMeasured') }}</td>
+                      <td>{{ w.pixel_path ? t('pixel_' + w.pixel_path) : t('notMeasured') }}</td>
                       <td v-for="key in ['target','ceiling','capacity','viewers','fps','rtt','queue','max_gap','stalls','kbps',...(role === 'viewer' ? ['no_frame_ms'] : ['dequeue_ms','write_ms','pending_ms'])]" :key="key">{{ num(w[key]) }}</td>
                     </tr></tbody>
                   </table>
@@ -227,7 +229,7 @@ const failed = ref(false)
 const phaseKeys = ['quic_answer_ms', 'authenticated_ms', 'prepared_ms', 'ready_ms']
 const healthFields = ['control_ms', 'capture_ms', 'encode_ms', 'encode_gap_ms', 'receive_ms', 'decode_ms', 'submit_ms', 'paint_ms']
 const mediaPaths = { 4: 'QUIC/v4', 6: 'QUIC/v6', 10: 'TLS Relay', 11: 'QUIC Relay' }
-const timingKeys = ['init_ms', 'work_ms', 'convert_ms', 'callback_ms', 'submit_gap_ms', 'late', 'failures']
+const timingKeys = ['init_ms', 'work_ms', 'convert_ms', 'callback_ms', 'submit_gap_ms', 'late', 'no_output', 'failures']
 const playbackKeys = ['received', 'decoded', 'submitted', 'skipped', 'wait_ms', 'decode_ms', 'media_rtt']
 const gameKeys = ['target', 'budget', 'applied', 'output', 'received', 'decoded', 'submitted', 'presented', 'gap', 'queue', 'write', 'skipped', 'peak_bytes', 'key_bytes']
 const milestones = new Set(['transport', 'login', 'encoded', 'painted'])
