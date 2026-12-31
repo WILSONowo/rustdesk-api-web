@@ -931,6 +931,30 @@
   "Diag_late": {
     "One": "Work ≥100 ms"
   },
+  "Diag_queue_p95": {
+    "One": "Queue P95 (ms)"
+  },
+  "Diag_work_p95": {
+    "One": "Work P95 (ms)"
+  },
+  "Diag_convert_p95": {
+    "One": "Conversion P95 (ms)"
+  },
+  "Diag_submit_p95": {
+    "One": "Callback P95 (ms)"
+  },
+  "Diag_gap_p95": {
+    "One": "Gap P95 (ms)"
+  },
+  "Diag_display_resets": {
+    "One": "Display resets"
+  },
+  "Diag_render_resets": {
+    "One": "Renderer resets"
+  },
+  "Diag_format_resets": {
+    "One": "Format resets"
+  },
   "Diag_no_output": {
     "One": "No decoded output"
   },

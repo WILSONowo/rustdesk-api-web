@@ -947,6 +947,30 @@
   "Diag_late": {
     "One": "处理 ≥100 ms"
   },
+  "Diag_queue_p95": {
+    "One": "接收排队 P95 (ms)"
+  },
+  "Diag_work_p95": {
+    "One": "解码 P95 (ms)"
+  },
+  "Diag_convert_p95": {
+    "One": "转换 P95 (ms)"
+  },
+  "Diag_submit_p95": {
+    "One": "提交回调 P95 (ms)"
+  },
+  "Diag_gap_p95": {
+    "One": "提交间隔 P95 (ms)"
+  },
+  "Diag_display_resets": {
+    "One": "屏幕重置"
+  },
+  "Diag_render_resets": {
+    "One": "渲染器重置"
+  },
+  "Diag_format_resets": {
+    "One": "格式重置"
+  },
   "Diag_no_output": {
     "One": "解码未出帧"
   },
