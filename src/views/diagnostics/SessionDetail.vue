@@ -77,6 +77,25 @@
                     <dt>{{ t('totals') }}</dt><dd><span v-for="item in r.detail.reasons" :key="item.stage">{{ t('media_' + item.stage) }} × {{ item.count }}　</span></dd>
                   </template>
                 </dl>
+                <template v-if="r.detail.continuity">
+                  <h3>{{ t('continuity') }}</h3>
+                  <dl>
+                    <template v-for="key in ['fallback','last']" :key="key">
+                      <template v-if="r.detail.continuity[key]">
+                        <dt>{{ t('summary_' + key) }}</dt>
+                        <dd>{{ summaryEvent(r.detail.continuity[key]) }}</dd>
+                      </template>
+                    </template>
+                    <template v-if="r.detail.continuity.output">
+                      <dt>{{ t('gpu_output') }}</dt><dd>{{ r.detail.continuity.output }}</dd>
+                    </template>
+                    <template v-if="r.detail.continuity.reads">
+                      <dt>{{ t('read_slow') }}</dt><dd>{{ r.detail.continuity.slow }} / {{ r.detail.continuity.reads }}</dd>
+                      <dt>{{ t('read_bins') }}</dt><dd>{{ ['b0','b1','b2','b3','b4'].map(k => r.detail.continuity[k]).join(' / ') }}</dd>
+                      <dt>{{ t('read_worst') }}</dt><dd>{{ ['worst_us','work_us','convert_us','submit_us'].map(k => (r.detail.continuity[k] / 1000).toFixed(2)).join(' / ') }} ms</dd>
+                    </template>
+                  </dl>
+                </template>
                 <template v-if="r.detail.media?.length">
                   <h3>{{ t('media_events') }}</h3>
                   <table>
@@ -230,6 +249,7 @@ const phaseKeys = ['quic_answer_ms', 'authenticated_ms', 'prepared_ms', 'ready_m
 const healthFields = ['control_ms', 'capture_ms', 'encode_ms', 'encode_gap_ms', 'receive_ms', 'decode_ms', 'submit_ms', 'paint_ms']
 const mediaPaths = { 4: 'QUIC/v4', 6: 'QUIC/v6', 10: 'TLS Relay', 11: 'QUIC Relay' }
 const timingKeys = ['init_ms', 'work_ms', 'convert_ms', 'callback_ms', 'submit_gap_ms', 'late', 'no_output', 'failures', 'queue_p95', 'work_p95', 'convert_p95', 'submit_p95', 'gap_p95', 'display_resets', 'render_resets', 'format_resets']
+const summaryEvent = e => [ms(e.ms), '#' + e.attempt, t('media_' + e.stage), e.value ? ms(e.value) : ''].join(' ')
 const playbackKeys = ['received', 'decoded', 'submitted', 'skipped', 'wait_ms', 'decode_ms', 'media_rtt']
 const gameKeys = ['target', 'budget', 'applied', 'output', 'received', 'decoded', 'submitted', 'presented', 'gap', 'queue', 'write', 'skipped', 'peak_bytes', 'key_bytes']
 const milestones = new Set(['transport', 'login', 'encoded', 'painted'])

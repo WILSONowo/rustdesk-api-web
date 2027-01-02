@@ -1507,6 +1507,63 @@
   "Diag_media_probe": {
     "One": "Control probe"
   },
+  "Diag_continuity": {
+    "One": "Recovery and video output"
+  },
+  "Diag_summary_fallback": {
+    "One": "Last fallback"
+  },
+  "Diag_summary_last": {
+    "One": "Last decision"
+  },
+  "Diag_gpu_output": {
+    "One": "Last decoder output"
+  },
+  "Diag_read_slow": {
+    "One": "Readback ≥ 16 ms / total"
+  },
+  "Diag_read_bins": {
+    "One": "Readbacks (bounds 2, 8, 16, 33 ms)"
+  },
+  "Diag_read_worst": {
+    "One": "Slowest readback / processing total / conversion / callback"
+  },
+  "Diag_media_offer": {
+    "One": "Foreground negotiation"
+  },
+  "Diag_media_retry_in": {
+    "One": "Retry delay"
+  },
+  "Diag_media_retry_stop": {
+    "One": "Retry stopped"
+  },
+  "Diag_media_retry_no": {
+    "One": "No repeat permission"
+  },
+  "Diag_media_retry_yes": {
+    "One": "Repeat permitted"
+  },
+  "Diag_media_retry_unknown": {
+    "One": "No negotiation result"
+  },
+  "Diag_media_policy_change": {
+    "One": "Route permissions changed"
+  },
+  "Diag_media_cooldown": {
+    "One": "Cooldown remaining"
+  },
+  "Diag_media_proof_slow": {
+    "One": "Slow proof write"
+  },
+  "Diag_media_trial_start": {
+    "One": "Background probe"
+  },
+  "Diag_media_trial_end": {
+    "One": "Background probe ended"
+  },
+  "Diag_media_retry_late": {
+    "One": "Retry scheduling delay"
+  },
   "Diag_media_probe_ack": {
     "One": "Probe acknowledged"
   },

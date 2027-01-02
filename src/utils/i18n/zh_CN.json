@@ -1523,6 +1523,63 @@
   "Diag_media_probe": {
     "One": "发起控制探测"
   },
+  "Diag_continuity": {
+    "One": "线路恢复与视频输出"
+  },
+  "Diag_summary_fallback": {
+    "One": "最近回退"
+  },
+  "Diag_summary_last": {
+    "One": "最近决策"
+  },
+  "Diag_gpu_output": {
+    "One": "最近解码输出"
+  },
+  "Diag_read_slow": {
+    "One": "回读 ≥ 16 ms / 总次数"
+  },
+  "Diag_read_bins": {
+    "One": "回读分布（分界 2、8、16、33 ms）"
+  },
+  "Diag_read_worst": {
+    "One": "最慢帧回读 / 处理总计 / 转换 / 回调"
+  },
+  "Diag_media_offer": {
+    "One": "前台协商"
+  },
+  "Diag_media_retry_in": {
+    "One": "计划重试间隔"
+  },
+  "Diag_media_retry_stop": {
+    "One": "已停止重试"
+  },
+  "Diag_media_retry_no": {
+    "One": "未获持续重试许可"
+  },
+  "Diag_media_retry_yes": {
+    "One": "允许持续重试"
+  },
+  "Diag_media_retry_unknown": {
+    "One": "未收到协商结果"
+  },
+  "Diag_media_policy_change": {
+    "One": "线路权限变化"
+  },
+  "Diag_media_cooldown": {
+    "One": "剩余冷却"
+  },
+  "Diag_media_proof_slow": {
+    "One": "活性探测慢写"
+  },
+  "Diag_media_trial_start": {
+    "One": "后台探测"
+  },
+  "Diag_media_trial_end": {
+    "One": "后台探测结束"
+  },
+  "Diag_media_retry_late": {
+    "One": "重试调度延迟"
+  },
   "Diag_media_probe_ack": {
     "One": "收到探测响应"
   },
